@@ -35,7 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CSV_COLUMNS = ["task", "case_id", "model", "mode", "category", "expected", "actual", "quality",
                "latency_ms", "cost", "passed", "failure_reason", "cited_expected",
-               "input_tokens", "output_tokens"]
+               "input_tokens", "output_tokens", "cited_urls", "answer"]
 
 
 # ------------------------------------------------------------------ pure scoring
@@ -154,7 +154,28 @@ def summarize_answers(rows: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ runners
-def _open():
+class NoExpert:
+    """Search wrapper that hides expert-taught answers (expert://...).
+
+    Evals must not depend on what was taught in this particular database, so by
+    default only real help-center articles are visible to the test run.
+    """
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def search(self, query, mode="hybrid", k=6):
+        hits = await self.inner.search(query, mode, k + 5)
+        return [h for h in hits if not h.url.startswith("expert://")][:k]
+
+    async def semantic(self, query, k=10):
+        hits = await self.inner.semantic(query, k + 5)
+        return [h for h in hits if not h.url.startswith("expert://")][:k]
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+
+def _open(include_expert: bool = False):
     from dotenv import find_dotenv, load_dotenv
     from retrieval.embeddings import make_embedder
     from retrieval.indexer import init_index
@@ -165,7 +186,7 @@ def _open():
     init_index(db)
     searcher = Searcher(db, make_embedder())
     searcher.reload_vectors()
-    return db, searcher
+    return db, (searcher if include_expert else NoExpert(searcher))
 
 
 def _write(name: str, rows: list[dict], summary: dict) -> None:
@@ -180,11 +201,11 @@ def _write(name: str, rows: list[dict], summary: dict) -> None:
 
 
 async def run_retrieval(k: int = 5) -> None:
-    _db, searcher = _open()
+    _db, searcher = _open()  # expert answers hidden
     cases = load_cases()
     answerable = [c for c in cases if c["expect"] == "answer"]
     rows, summary = [], {"k": k, "modes": {}}
-    for mode in ("keyword", "semantic", "hybrid"):
+    for mode in ("keyword", "semantic", "hybrid", "hybrid:2", "hybrid:3"):
         ranks, lats = [], []
         for c in answerable:
             t = time.perf_counter()
@@ -218,10 +239,11 @@ async def run_retrieval(k: int = 5) -> None:
     _write("retrieval_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M"), rows, summary)
 
 
-async def run_answers(provider: str, model: str, mode: str, limit: int | None, delay: float) -> None:
+async def run_answers(provider: str, model: str, mode: str, limit: int | None, delay: float,
+                      include_expert: bool = False) -> None:
     from app.answer import PROMPT_VERSION, answer_question
     from app.llm import LLMError, complete
-    _db, searcher = _open()
+    _db, searcher = _open(include_expert)
     prices = json.loads((HERE / "prices.json").read_text())
     cases = load_cases()[:limit]
     print(f"{len(cases)} cases | {provider}:{model} | retrieval={mode} | prompt={PROMPT_VERSION}")
@@ -245,7 +267,9 @@ async def run_answers(provider: str, model: str, mode: str, limit: int | None, d
         rows.append({"task": "task1-answers", "case_id": c["id"], "model": f"{provider}:{model}", "mode": mode,
                      "category": c["category"], "expected": c["expect"], "actual": status,
                      "latency_ms": ms, "cost": cost_usd(model, in_tok, out_tok, prices),
-                     "input_tokens": in_tok, "output_tokens": out_tok, **sc})
+                     "input_tokens": in_tok, "output_tokens": out_tok,
+                     "cited_urls": " ".join(dict.fromkeys(cited)), "answer": (text or "").replace("\n", " ")[:600],
+                     **sc})
         flag = "PASS" if sc["passed"] else "FAIL"
         print(f"[{i:2}/{len(cases)}] {flag} {c['id']} {status:21} {ms:>5} ms  {sc['failure_reason'][:70]}")
         if delay:
@@ -254,7 +278,7 @@ async def run_answers(provider: str, model: str, mode: str, limit: int | None, d
                "prices_used": prices.get(model), **summarize_answers(rows)}
     print(json.dumps({k: v for k, v in summary.items() if k != "by_category"}, indent=1))
     print("by category:", summary["by_category"])
-    _write(f"answers_{model}_{mode}_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M"), rows, summary)
+    _write(f"answers_{model}_{mode.replace(':', 'w')}_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M"), rows, summary)
 
 
 if __name__ == "__main__":
@@ -264,8 +288,9 @@ if __name__ == "__main__":
     a = sub.add_parser("answers")
     a.add_argument("--provider", default="gemini", choices=["gemini", "claude"])
     a.add_argument("--model", default=None)
-    a.add_argument("--mode", default="hybrid", choices=["keyword", "semantic", "hybrid"])
+    a.add_argument("--mode", default="hybrid", help="keyword | semantic | hybrid | hybrid:<semantic weight>")
     a.add_argument("--limit", type=int, default=None)
+    a.add_argument("--include-expert", action="store_true", help="let expert-taught answers be used (off by default)")
     a.add_argument("--delay", type=float, default=2.0, help="seconds between questions (free-tier rate limits)")
     args = ap.parse_args()
     if args.cmd == "retrieval":
@@ -274,4 +299,4 @@ if __name__ == "__main__":
         from dotenv import find_dotenv, load_dotenv
         load_dotenv(find_dotenv(usecwd=True), override=True)
         model = args.model or os.environ.get("GEMINI_MODEL" if args.provider == "gemini" else "CLAUDE_MODEL")
-        asyncio.run(run_answers(args.provider, model, args.mode, args.limit, args.delay))
+        asyncio.run(run_answers(args.provider, model, args.mode, args.limit, args.delay, args.include_expert))

@@ -1,0 +1,60 @@
+{
+ "k": 5,
+ "modes": {
+  "keyword": {
+   "cases": 27,
+   "hit@1": 0.593,
+   "hit@3": 0.889,
+   "hit@5": 0.889,
+   "mrr": 0.741,
+   "latency_ms_p50": 11
+  },
+  "semantic": {
+   "cases": 27,
+   "hit@1": 0.852,
+   "hit@3": 0.963,
+   "hit@5": 0.963,
+   "mrr": 0.914,
+   "latency_ms_p50": 8
+  },
+  "hybrid": {
+   "cases": 27,
+   "hit@1": 0.741,
+   "hit@3": 0.963,
+   "hit@5": 1.0,
+   "mrr": 0.849,
+   "latency_ms_p50": 20
+  },
+  "hybrid:2": {
+   "cases": 27,
+   "hit@1": 0.778,
+   "hit@3": 1.0,
+   "hit@5": 1.0,
+   "mrr": 0.87,
+   "latency_ms_p50": 20
+  },
+  "hybrid:3": {
+   "cases": 27,
+   "hit@1": 0.778,
+   "hit@3": 1.0,
+   "hit@5": 1.0,
+   "mrr": 0.883,
+   "latency_ms_p50": 17
+  }
+ },
+ "semantic_top1_score": {
+  "answerable": {
+   "min": 0.717,
+   "median": 0.837
+  },
+  "out_of_scope": {
+   "max": 0.726,
+   "values": [
+    0.726,
+    0.671,
+    0.552,
+    0.584
+   ]
+  }
+ }
+}

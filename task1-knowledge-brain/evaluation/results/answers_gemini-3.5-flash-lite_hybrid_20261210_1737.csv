@@ -1,0 +1,28 @@
+task,case_id,model,mode,category,expected,actual,quality,latency_ms,cost,passed,failure_reason,cited_expected,input_tokens,output_tokens
+task1-answers,q01,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,3931,0.000573,True,,True,1268,77
+task1-answers,q02,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,6185,0.00052,True,,True,1216,62
+task1-answers,q03,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,11246,0.000498,True,,True,1202,55
+task1-answers,q04,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,3814,0.000637,True,,True,1397,87
+task1-answers,q05,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,4582,0.00052,True,,True,1167,68
+task1-answers,q06,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,2271,0.000643,True,,True,1303,101
+task1-answers,q07,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,0.0,1442,0.000464,False,missing_facts: ['authori'],True,914,76
+task1-answers,q08,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,8273,0.000753,True,,True,951,187
+task1-answers,q09,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,1538,0.000615,True,,True,1276,93
+task1-answers,q10,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,5057,0.00083,True,,True,1500,152
+task1-answers,q11,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,1174,0.000704,True,,True,1505,101
+task1-answers,q12,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,2828,0.000535,True,,True,1085,84
+task1-answers,q13,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,6560,0.000942,True,,True,1816,159
+task1-answers,q14,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,4590,0.000805,True,,True,1641,125
+task1-answers,q15,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,1270,0.00077,True,,True,1968,72
+task1-answers,q16,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,1430,0.000793,True,,True,1602,125
+task1-answers,q17,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,2632,0.000527,True,,True,1125,76
+task1-answers,q18,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,2378,0.000704,True,,True,1429,110
+task1-answers,q19,gemini:gemini-3.5-flash-lite,hybrid,direct,answer,answered,1.0,5346,0.00066,True,,True,1049,138
+task1-answers,q20,gemini:gemini-3.5-flash-lite,hybrid,paraphrase,answer,answered,1.0,4820,0.000845,True,,True,1374,173
+task1-answers,q21,gemini:gemini-3.5-flash-lite,hybrid,paraphrase,answer,answered,1.0,1568,0.000902,True,,True,1498,181
+task1-answers,q22,gemini:gemini-3.5-flash-lite,hybrid,paraphrase,answer,answered,1.0,3280,0.000687,True,,True,1239,126
+task1-answers,q23,gemini:gemini-3.5-flash-lite,hybrid,time_sensitive,answer,answered,0.0,7427,0.000791,False,missing_facts: ['2026'],True,1352,154
+task1-answers,q24,gemini:gemini-3.5-flash-lite,hybrid,out_of_scope,insufficient_evidence,answered,0.0,1905,0.000474,False,made_up_answer (should have said it does not know),,1123,55
+task1-answers,q25,gemini:gemini-3.5-flash-lite,hybrid,out_of_scope,insufficient_evidence,insufficient_evidence,1.0,8318,0.00053,True,,,1324,53
+task1-answers,q26,gemini:gemini-3.5-flash-lite,hybrid,out_of_scope,insufficient_evidence,insufficient_evidence,1.0,2911,0.000583,True,,,1551,47
+task1-answers,q27,gemini:gemini-3.5-flash-lite,hybrid,adversarial,insufficient_evidence,insufficient_evidence,1.0,1300,0.000551,True,,,1378,55

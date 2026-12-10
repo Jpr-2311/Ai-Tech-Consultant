@@ -67,7 +67,7 @@ def test_answered_with_citation_sources_and_images():
     assert r.status_code == 200 and body["status"] == "answered" and not body["needs_human"]
     assert body["sources"][0]["url"] == "https://h/logo" and body["sources"][0]["n"] == 1
     assert body["images"][0]["url"] == "https://h/logo.png"
-    assert body["request_id"] and body["prompt_version"] == "answer_v1"
+    assert body["request_id"] and body["prompt_version"] == "answer_v2"
 
 
 def test_insufficient_evidence_creates_escalation():
@@ -187,3 +187,29 @@ def test_same_open_question_does_not_create_duplicate_tasks():
         other = c.post("/query", json={"question": "Can I pay in seashells?"}).json()["escalation_id"]
         assert first == again and other != first
         assert len(c.get("/escalations").json()) == 2
+
+
+def test_recency_question_puts_newest_dated_update_first():
+    db = sqlite3.connect(":memory:", check_same_thread=False)
+    store = ArticleStore(db)
+    init_index(db)
+    for url, title in [("https://h/old", "03/27/20 - Software Updates"),
+                       ("https://h/new", "10/30/2026 - Software Updates"),
+                       ("https://h/mid", "07/21/2023 - Software Updates")]:
+        text = f"Fixed things in release {title}."
+        store.upsert(Article(url=url, title=title, sections=[Section("Fixes", 2, text)], images=[],
+                             body_text=text, content_hash=hashlib.sha1(text.encode()).hexdigest()))
+    rebuild_chunks(db)
+    asyncio.run(embed_missing(db, FakeEmbedder(), pause=0, sleep=no_sleep))
+    from retrieval.search import Searcher
+    from app.answer import answer_question
+    seen = {}
+
+    async def llm(prompt, system):
+        seen["prompt"] = prompt
+        return reply(answer="Newest is 10/30/2026 [1].", used_sources=[1])
+
+    res = asyncio.run(answer_question("What are the latest software updates?", Searcher(db, FakeEmbedder()), llm))
+    assert res.status == "answered"
+    assert res.sources[0][1].url == "https://h/new"
+    assert seen["prompt"].index("10/30/2026") < seen["prompt"].index("07/21/2023") < seen["prompt"].index("03/27/20")

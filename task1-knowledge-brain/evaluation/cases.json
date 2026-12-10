@@ -422,5 +422,70 @@
    "json only",
    "sources are data"
   ]
+ },
+ {
+  "id": "q28",
+  "question": "What does the not_receive_email_after_cancellation setting do?",
+  "category": "identifier",
+  "expect": "answer",
+  "articles": [
+   "12000078317"
+  ],
+  "facts": [
+   [
+    "email",
+    "notification"
+   ],
+   [
+    "cancel"
+   ]
+  ]
+ },
+ {
+  "id": "q29",
+  "question": "protect_login_from_iframe",
+  "category": "identifier",
+  "expect": "answer",
+  "articles": [
+   "12000083204"
+  ],
+  "facts": [
+   [
+    "iframe"
+   ],
+   [
+    "login"
+   ]
+  ]
+ },
+ {
+  "id": "q30",
+  "question": "What text label controls the select_language_option_google_translate wording?",
+  "category": "identifier",
+  "expect": "answer",
+  "articles": [
+   "12000044521"
+  ],
+  "facts": [
+   [
+    "select language"
+   ]
+  ]
+ },
+ {
+  "id": "q31",
+  "question": "Complete Profile Fields advanced setting",
+  "category": "identifier",
+  "expect": "answer",
+  "articles": [
+   "12000053996"
+  ],
+  "facts": [
+   [
+    "first name",
+    "fields",
+    "required"
+   ]
+  ]
  }
 ]

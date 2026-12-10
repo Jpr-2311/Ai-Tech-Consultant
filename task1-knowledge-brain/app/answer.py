@@ -17,9 +17,10 @@ from typing import Awaitable, Callable, Literal
 from pydantic import BaseModel, ValidationError
 
 from app.llm import LLMResult
+from retrieval.recency import is_recency_question
 from retrieval.search import Hit, Searcher
 
-PROMPT_VERSION = "answer_v1"
+PROMPT_VERSION = "answer_v2"
 MAX_SOURCE_CHARS = 1800
 
 SYSTEM_PROMPT = """You answer questions about a software product using ONLY the numbered sources provided.
@@ -31,6 +32,8 @@ Rules:
 4. Cite every fact with the source numbers you used, like [1] or [2][3].
 5. If sources disagree or only partly cover the question, say so in "uncertainty".
 6. Never promise refunds, prices, dates or custom work. Describe only what the documentation says.
+7. For questions about recent changes or updates, name the date or title of each source you describe, and say if the sources may not include the very latest update.
+8. When asked "why", give the reason the documentation states, not only how it happens.
 
 Reply with ONE JSON object and nothing else:
 {"status": "answered" or "insufficient_evidence",
@@ -90,6 +93,10 @@ def _cited_numbers(answer: str) -> set[int]:
 async def answer_question(question: str, searcher: Searcher, llm: LLMCall, *, top_k: int = 6,
                           mode: str = "hybrid", context: str | None = None) -> AnswerResult:
     hits = await searcher.search(question, mode, top_k)
+    if is_recency_question(question) and hasattr(searcher, "latest_updates"):
+        newest = searcher.latest_updates(3)          # newest dated articles first
+        seen = {h.url for h in newest}
+        hits = (newest + [h for h in hits if h.url not in seen])[:top_k]
     if not hits:
         return AnswerResult("insufficient_evidence", reason="No relevant documentation was found.")
 

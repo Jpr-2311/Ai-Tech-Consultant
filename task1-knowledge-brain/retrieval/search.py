@@ -70,6 +70,20 @@ class Searcher:
                 for f in found if f["chunk_id"] in rows]
         return hits[:k]
 
+    # -- newest dated articles (for "what is the latest update?") -----------
+    def latest_updates(self, n: int = 3) -> list[Hit]:
+        from .recency import parse_title_date
+        rows = self.db.execute(
+            "SELECT url, title FROM articles WHERE active=1 AND title LIKE '%Software Updates%'").fetchall()
+        dated = sorted(((parse_title_date(r["title"]), r["url"]) for r in rows
+                        if parse_title_date(r["title"])), reverse=True)[:n]
+        hits = []
+        for _d, url in dated:
+            row = self.db.execute("SELECT * FROM chunks WHERE url=? ORDER BY idx LIMIT 1", (url,)).fetchone()
+            if row:
+                hits.append(self._hit(row, 1.0, "recency"))
+        return hits
+
     # -- semantic (cosine similarity over stored vectors) -------------------
     def reload_vectors(self) -> int:
         rows = self.db.execute(
@@ -96,13 +110,14 @@ class Searcher:
                 for i in top if self._ids[i] in rows]
 
     # -- hybrid (reciprocal rank fusion of both lists) ----------------------
-    async def hybrid(self, query: str, k: int = 10) -> list[Hit]:
-        lists = [self.keyword(query, k * 2), await self.semantic(query, k * 2)]
+    async def hybrid(self, query: str, k: int = 10, semantic_weight: float = 1.0) -> list[Hit]:
+        """Fuse keyword and semantic rankings. semantic_weight > 1 trusts meaning over exact words."""
+        lists = [(self.keyword(query, k * 2), 1.0), (await self.semantic(query, k * 2), semantic_weight)]
         fused: dict[str, float] = {}
         by_id: dict[str, Hit] = {}
-        for hits in lists:
+        for hits, weight in lists:
             for rank, h in enumerate(hits):
-                fused[h.chunk_id] = fused.get(h.chunk_id, 0.0) + 1.0 / (RRF_K + rank + 1)
+                fused[h.chunk_id] = fused.get(h.chunk_id, 0.0) + weight / (RRF_K + rank + 1)
                 by_id.setdefault(h.chunk_id, h)
         best = sorted(fused, key=fused.get, reverse=True)[:k]
         return [Hit(**{**vars(by_id[i]), "score": fused[i], "source": "hybrid"}) for i in best]
@@ -112,6 +127,8 @@ class Searcher:
             return self.keyword(query, k)
         if mode == "semantic":
             return await self.semantic(query, k)
+        if mode.startswith("hybrid:"):          # e.g. "hybrid:2" = semantic counts double
+            return await self.hybrid(query, k, float(mode.split(":", 1)[1]))
         return await self.hybrid(query, k)
 
 
@@ -122,7 +139,7 @@ async def _cli() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("question")
-    ap.add_argument("--mode", default="hybrid", choices=["keyword", "semantic", "hybrid"])
+    ap.add_argument("--mode", default="hybrid", help="keyword | semantic | hybrid | hybrid:<semantic weight>")
     ap.add_argument("-k", type=int, default=5)
     args = ap.parse_args()
     load_dotenv(find_dotenv(usecwd=True), override=True)

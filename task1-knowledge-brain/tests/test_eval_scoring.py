@@ -71,3 +71,33 @@ def test_cost_and_summary():
     s = summarize_answers(rows)
     assert s["pass_rate"] == 0.5 and s["made_up_answers_on_unanswerable"] == 1
     assert s["cost_total_usd"] == 0.003 and s["by_category"]["direct"]["passed"] == 1
+
+
+def test_no_expert_wrapper_hides_taught_answers():
+    import asyncio
+    from types import SimpleNamespace as H
+    from evaluation.run_eval import NoExpert
+
+    class Inner:
+        async def search(self, q, mode, k):
+            return [H(url="expert://1"), H(url=U + "1-a"), H(url="expert://2"), H(url=U + "2-b")]
+        async def semantic(self, q, k):
+            return await self.search(q, "semantic", k)
+
+    s = NoExpert(Inner())
+    assert [h.url for h in asyncio.run(s.search("q", "hybrid", 6))] == [U + "1-a", U + "2-b"]
+    assert [h.url for h in asyncio.run(s.semantic("q", 1))] == [U + "1-a"]
+
+
+def test_recency_detection_and_title_dates():
+    from datetime import date
+    from retrieval.recency import is_recency_question, parse_title_date
+    assert is_recency_question("What were the most recent software updates released?")
+    assert is_recency_question("what's new in the latest release?")
+    assert not is_recency_question("How do I update my logo?")          # 'update' but no recency word
+    assert not is_recency_question("Which recent members joined?")       # recency word, no update topic
+    assert parse_title_date("03/27/20 - Software Updates") == date(2020, 3, 27)
+    assert parse_title_date("10/30/2026 - Software Updates") == date(2026, 10, 30)
+    assert parse_title_date("Changelog - November 2016") == date(2016, 11, 1)
+    assert parse_title_date("How refunds work") is None
+    assert parse_title_date("13/45/2026 - Software Updates") is None

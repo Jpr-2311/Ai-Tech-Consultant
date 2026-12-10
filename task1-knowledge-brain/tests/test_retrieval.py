@@ -205,3 +205,20 @@ def test_make_embedder_picks_provider(monkeypatch):
     import pytest
     with pytest.raises(ValueError):
         make_embedder()
+
+
+def test_hybrid_semantic_weight_changes_ranking():
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    store = ArticleStore(db)
+    init_index(db)
+    store.upsert(make_article("https://h/kw", "Zebra zebra", [("A", "zebra zebra zebra stripes")]))
+    store.upsert(make_article("https://h/sem", "Other", [("A", "animals with black and white stripes in africa")]))
+    rebuild_chunks(db)
+    asyncio.run(embed_missing(db, FakeEmbedder(), pause=0, sleep=no_sleep))
+    s = Searcher(db, FakeEmbedder())
+    plain = asyncio.run(s.search("zebra stripes animals", "hybrid", 2))
+    heavy = asyncio.run(s.search("zebra stripes animals", "hybrid:5", 2))
+    assert {h.url for h in plain} == {h.url for h in heavy} == {"https://h/kw", "https://h/sem"}
+    sem_first = asyncio.run(s.semantic("zebra stripes animals", 1))[0].url
+    assert heavy[0].url == sem_first                       # heavy weight follows the semantic order
