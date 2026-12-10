@@ -47,8 +47,9 @@ def _now() -> str:
 
 
 class Manifest:
-    def __init__(self, path: str = ":memory:"):
-        self.db = sqlite3.connect(path)
+    def __init__(self, path: str = ":memory:", db: sqlite3.Connection | None = None):
+        """Open `path`, or reuse an existing connection (the API shares its own)."""
+        self.db = db if db is not None else sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 

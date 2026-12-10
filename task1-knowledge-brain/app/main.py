@@ -4,6 +4,7 @@ Run:  uvicorn app.main:app --port 8000     then open http://localhost:8000/docs
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import sqlite3
 import time
@@ -19,6 +20,7 @@ from app.answer import PROMPT_VERSION, LLMCall, answer_question
 from app.llm import LLMError, complete
 from app.schemas import (EscalationCreate, EscalationOut, EscalationResolve, ImageOut,
                          QueryRequest, QueryResponse, SourceOut)
+from ingestion.update import recent_runs, run_update, seconds_until
 from retrieval.embeddings import Embedder, make_embedder
 from retrieval.indexer import embed_missing, init_index, rebuild_chunks
 from retrieval.search import Searcher
@@ -32,8 +34,22 @@ CREATE TABLE IF NOT EXISTS query_log (
 """
 
 
+async def _default_update(db, embedder, trigger: str) -> dict:
+    """Real daily update: fetch the live sitemap and crawl what changed."""
+    import httpx
+    ua = os.environ.get("USER_AGENT", "BusinessLabsCapstoneBot/0.1")
+    async with httpx.AsyncClient(headers={"User-Agent": ua}, timeout=30.0, follow_redirects=True) as client:
+        return await run_update(
+            db, client=client, embedder=embedder,
+            sitemap_url=os.environ.get("SITEMAP_URL", "https://support.brilliantdirectories.com/support/sitemap.xml"),
+            include=os.environ.get("INCLUDE_URL_CONTAINS", "/solutions/articles/"),
+            delay=float(os.environ.get("CRAWL_DELAY_SECONDS", "1.0")),
+            concurrency=int(os.environ.get("CRAWL_CONCURRENCY", "2")),
+            user_agent=ua, trigger=trigger)
+
+
 def create_app(db: sqlite3.Connection | None = None, embedder: Embedder | None = None,
-               llm: LLMCall | None = None) -> FastAPI:
+               llm: LLMCall | None = None, update_runner=None) -> FastAPI:
     """Build the app. Tests pass fakes; production leaves them None."""
 
     @asynccontextmanager
@@ -54,7 +70,21 @@ def create_app(db: sqlite3.Connection | None = None, embedder: Embedder | None =
         app.state.embedder = emb
         app.state.searcher = Searcher(conn, emb)
         app.state.llm = llm or (lambda prompt, system: complete(prompt, system))
+        app.state.update_lock = asyncio.Lock()
+        app.state.update_task = None
+        app.state.update_runner = update_runner or _default_update
+
+        timer = None
+        hour = os.environ.get("AUTO_UPDATE_HOUR_UTC", "").strip()
+        if hour.isdigit() and 0 <= int(hour) <= 23:
+            async def daily():
+                while True:
+                    await asyncio.sleep(seconds_until(int(hour)))
+                    await _run_update_locked(app, "scheduled")
+            timer = asyncio.create_task(daily())
         yield
+        if timer:
+            timer.cancel()
 
     app = FastAPI(title="Knowledge Brain API", version="0.1.0", lifespan=lifespan,
                   description="Answers product questions from a help center with citations, "
@@ -154,7 +184,29 @@ def create_app(db: sqlite3.Connection | None = None, embedder: Embedder | None =
         last = s.db.execute("SELECT MAX(ingested_at) FROM articles").fetchone()[0]
         return {"pages_by_status": {r["status"]: r["n"] for r in rows}, "last_article_ingested_at": last}
 
+    @app.post("/ingestion/run", status_code=202, dependencies=[Depends(check_key)])
+    async def ingestion_run(s=Depends(state)):
+        """Start an update now (runs in the background; poll GET /ingestion/runs)."""
+        if app.state.update_lock.locked():
+            raise HTTPException(409, "an update is already running")
+        app.state.update_task = asyncio.create_task(_run_update_locked(app, "api"))
+        await asyncio.sleep(0)  # let the task take the lock
+        return {"started": True}
+
+    @app.get("/ingestion/runs", dependencies=[Depends(check_key)])
+    async def ingestion_runs(n: int = 10, s=Depends(state)):
+        return {"running": app.state.update_lock.locked(), "runs": recent_runs(s.db, min(max(n, 1), 50))}
+
     return app
+
+
+async def _run_update_locked(app: FastAPI, trigger: str) -> None:
+    async with app.state.update_lock:
+        st = app.state
+        try:
+            await st.update_runner(st.db, st.embedder, trigger)
+        finally:
+            st.searcher.reload_vectors()  # new/removed chunks become visible to queries
 
 
 app = create_app()
