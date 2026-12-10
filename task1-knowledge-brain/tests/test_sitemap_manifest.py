@@ -88,3 +88,11 @@ def test_removed_page_that_returns_is_new_again():
     d = m.sync_with_sitemap([E("a")])
     assert d.new == ["a"]
     assert m.counts() == {PENDING: 1}
+
+
+def test_filter_keeps_only_articles():
+    from ingestion.sitemap import filter_entries
+    es = [E("https://x.com/support/solutions/articles/1"), E("https://x.com/support/solutions/folders/2"),
+          E("https://x.com/support/home")]
+    assert [e.url for e in filter_entries(es, "/solutions/articles/")] == ["https://x.com/support/solutions/articles/1"]
+    assert len(filter_entries(es, "")) == 3

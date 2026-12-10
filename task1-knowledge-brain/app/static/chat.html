@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Brain</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --muted:#667085; --line:#e4e7ec;
+          --brand:#2b5cff; --ok:#067647; --okbg:#e7f6ee; --warn:#b54708; --warnbg:#fff4e5;
+          --err:#b42318; --errbg:#fdecea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 20px; display:flex; gap:24px; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  nav button { background:none; border:0; font:inherit; padding:8px 12px; border-radius:8px; color:var(--muted); cursor:pointer; }
+  nav button[aria-selected=true] { background:#eef2ff; color:var(--brand); font-weight:600; }
+  main { max-width:860px; margin:24px auto; padding:0 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  textarea, input { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; }
+  textarea:focus, input:focus { outline:2px solid var(--brand); border-color:transparent; }
+  button.primary { background:var(--brand); color:#fff; border:0; border-radius:8px; padding:10px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button.primary:disabled { opacity:.55; cursor:progress; }
+  button.ghost { background:none; border:1px solid var(--line); border-radius:8px; padding:10px 18px; font:inherit; cursor:pointer; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:13px; font-weight:600; }
+  .b-ok { background:var(--okbg); color:var(--ok); } .b-warn { background:var(--warnbg); color:var(--warn); } .b-err { background:var(--errbg); color:var(--err); }
+  .answer { white-space:pre-wrap; margin:12px 0; }
+  sup a { text-decoration:none; font-weight:700; color:var(--brand); padding:0 1px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .note { border-radius:8px; padding:10px 12px; margin-top:10px; font-size:15px; }
+  .n-warn { background:var(--warnbg); color:var(--warn); } .n-err { background:var(--errbg); color:var(--err); }
+  .src { padding:8px 0; border-top:1px solid var(--line); } .src:first-of-type { border-top:0; }
+  .src a { color:var(--brand); word-break:break-word; }
+  .chip { display:inline-block; background:#eef2ff; color:var(--brand); border-radius:6px; padding:0 7px; font-size:13px; font-weight:700; margin-right:4px; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+  .shots figure { margin:0; } .shots img { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .shots figcaption { font-size:13px; color:var(--muted); }
+  h2 { font-size:15px; margin:0 0 6px; } .hidden { display:none; }
+  .examples button { background:#fff; border:1px solid var(--line); border-radius:99px; padding:4px 12px; font:inherit; font-size:14px; cursor:pointer; margin:4px 6px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Knowledge Brain</h1>
+  <nav role="tablist">
+    <button role="tab" id="tab-ask" aria-selected="true">Ask a question</button>
+    <button role="tab" id="tab-expert" aria-selected="false">Expert tasks <span id="open-count" class="chip hidden"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-ask">
+    <div class="card">
+      <label for="q"><strong>Ask about the product</strong></label>
+      <textarea id="q" rows="2" placeholder="e.g. How do I process a refund for a member?"></textarea>
+      <div class="row"><button class="primary" id="ask">Get answer</button><span id="busy" class="muted hidden">Searching the help center…</span></div>
+      <div class="examples muted">Try: <span id="examples"></span></div>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section id="view-expert" class="hidden">
+    <div class="card"><strong>Questions the system could not answer.</strong>
+      <div class="muted">Write the correct answer and approve it. Approved answers become searchable right away.</div></div>
+    <div id="tasks"></div>
+  </section>
+
+  <div class="card hidden" id="keybox"><strong>API key needed</strong>
+    <div class="row"><input id="apikey" type="password" placeholder="X-API-Key"><button class="ghost" id="savekey">Use key</button></div></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let apiKey = "";
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else e.setAttribute(k, v); }
+  for (const kid of kids) e.append(kid);
+  return e;
+}
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(apiKey ? { "X-API-Key": apiKey } : {}) };
+  let res;
+  try { res = await fetch(path, { ...options, headers }); }
+  catch { throw new Error("Knowledge service unavailable. Is the server running?"); }
+  if (res.status === 401) { $("keybox").classList.remove("hidden"); throw new Error("An API key is required."); }
+  if (res.status === 503) throw new Error("The language model is unavailable right now. Please try again shortly.");
+  if (!res.ok) { let d = ""; try { d = (await res.json()).detail; } catch {} throw new Error(typeof d === "string" && d ? d : "Request failed (" + res.status + ").") }
+  return res.json();
+}
+
+// ------------------------------------------------------------------ ask
+function renderAnswer(text) {
+  const box = el("div", { class: "answer" });
+  text.split(/(\[\d+\])/).forEach(part => {
+    const m = part.match(/^\[(\d+)\]$/);
+    if (m) box.append(el("sup", {}, Object.assign(el("a", { href: "#src-" + m[1] }), { textContent: "[" + m[1] + "]" })));
+    else box.append(document.createTextNode(part));
+  });
+  return box;
+}
+function renderResult(r) {
+  const out = $("result"); out.replaceChildren();
+  const card = el("div", { class: "card" });
+  const ok = r.status === "answered";
+  card.append(el("span", { class: "badge " + (ok ? "b-ok" : r.status === "error" ? "b-err" : "b-warn") },
+    ok ? "Answered from the help center" : r.status === "error" ? "Something went wrong" : "Not covered by the documentation"));
+  if (ok) card.append(renderAnswer(r.answer));
+  else {
+    card.append(el("p", {}, r.reason || "I could not find a reliable answer."));
+    card.append(el("div", { class: "note n-warn" }, r.escalation_id
+      ? "I did not guess. A task for a human expert was created (#" + r.escalation_id + ")."
+      : "A human expert should review this question."));
+  }
+  if (r.uncertainty) card.append(el("div", { class: "note n-warn" }, "Note: " + r.uncertainty));
+  card.append(el("div", { class: "muted" }, "Model: " + r.model + " · " + (r.latency_ms / 1000).toFixed(1) + " s · request " + r.request_id));
+  out.append(card);
+
+  if (r.sources.length) {            // group chunks that come from the same article
+    const byUrl = new Map();
+    r.sources.forEach(s => { if (!byUrl.has(s.url)) byUrl.set(s.url, []); byUrl.get(s.url).push(s); });
+    const sc = el("div", { class: "card" }, el("h2", {}, "Sources"));
+    for (const [url, list] of byUrl) {
+      const row = el("div", { class: "src", id: "src-" + list[0].n });
+      list.forEach(s => row.append(Object.assign(el("span", { class: "chip", id: s === list[0] ? undefined : "src-" + s.n }), { textContent: "[" + s.n + "]" })));
+      const link = el("a", { href: url.startsWith("http") ? url : "#", target: "_blank", rel: "noopener" }); link.textContent = list[0].title;
+      row.append(link, el("div", { class: "muted" }, "Section: " + [...new Set(list.map(s => s.section))].join(" · ")));
+      sc.append(row);
+    }
+    out.append(sc);
+  }
+  if (r.images.length) {
+    const g = el("div", { class: "shots" });
+    r.images.slice(0, 8).forEach(i => {
+      const img = el("img", { src: i.url, alt: i.alt || "Screenshot from the article", loading: "lazy" });
+      const a = el("a", { href: i.source_url, target: "_blank", rel: "noopener" }); a.append(img);
+      g.append(el("figure", {}, a, el("figcaption", {}, i.alt || "Screenshot")));
+    });
+    out.append(el("div", { class: "card" }, el("h2", {}, "Screenshots from the articles"), g));
+  }
+}
+async function ask() {
+  const q = $("q").value.trim();
+  if (q.length < 3) { $("q").focus(); return; }
+  $("ask").disabled = true; $("busy").classList.remove("hidden");
+  try { renderResult(await api("/query", { method: "POST", body: JSON.stringify({ question: q }) })); }
+  catch (e) { $("result").replaceChildren(el("div", { class: "card" }, el("span", { class: "badge b-err" }, "Error"), el("p", {}, e.message))); }
+  finally { $("ask").disabled = false; $("busy").classList.add("hidden"); refreshCount(); }
+}
+
+// --------------------------------------------------------------- expert
+async function refreshCount() {
+  try { const l = await api("/escalations"); const c = $("open-count");
+    c.textContent = l.length; c.classList.toggle("hidden", l.length === 0); return l; } catch { return []; }
+}
+async function loadTasks() {
+  const box = $("tasks"); box.replaceChildren();
+  const list = await refreshCount();
+  if (!list.length) { box.append(el("div", { class: "card muted" }, "No open tasks. Unanswered questions will appear here.")); return; }
+  list.forEach(t => {
+    const ans = el("textarea", { rows: "3", placeholder: "Correct answer for the customer…" });
+    const who = el("input", { placeholder: "Your name (reviewer)" });
+    const msg = el("span", { class: "muted" });
+    const send = async (approved) => {
+      if (ans.value.trim().length < 3 || !who.value.trim()) { msg.textContent = "Please add an answer and your name."; return; }
+      msg.textContent = "Saving…";
+      try { await api("/escalations/" + t.id + "/resolve", { method: "POST",
+              body: JSON.stringify({ answer: ans.value, reviewer: who.value, approved }) }); loadTasks(); }
+      catch (e) { msg.textContent = e.message; }
+    };
+    const approve = el("button", { class: "primary" }, "Approve and publish");
+    const reject = el("button", { class: "ghost" }, "Reject");
+    approve.onclick = () => send(true); reject.onclick = () => send(false);
+    box.append(el("div", { class: "card" }, el("strong", {}, "#" + t.id + " " + t.question),
+      el("div", { class: "muted" }, "Why: " + t.reason), ans, who, el("div", { class: "row" }, approve, reject, msg)));
+  });
+}
+
+// ---------------------------------------------------------------- setup
+function show(which) {
+  $("view-ask").classList.toggle("hidden", which !== "ask");
+  $("view-expert").classList.toggle("hidden", which !== "expert");
+  $("tab-ask").setAttribute("aria-selected", which === "ask"); $("tab-expert").setAttribute("aria-selected", which === "expert");
+  if (which === "expert") loadTasks();
+}
+$("tab-ask").onclick = () => show("ask"); $("tab-expert").onclick = () => show("expert");
+$("ask").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+$("savekey").onclick = () => { apiKey = $("apikey").value; $("keybox").classList.add("hidden"); };
+["How do I process a refund for a member?", "How do I change my website logo?", "Do you support quantum widgets?"].forEach(t => {
+  const b = el("button", {}, t); b.onclick = () => { $("q").value = t; ask(); }; $("examples").append(b);
+});
+refreshCount();
+</script>
+</body>
+</html>

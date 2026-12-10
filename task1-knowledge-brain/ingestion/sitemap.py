@@ -72,3 +72,15 @@ async def load_sitemap(url: str, fetch: Fetcher, _depth: int = 0) -> list[Sitema
     for entry in pages:
         seen.setdefault(entry.url, entry)  # first one wins
     return list(seen.values())
+
+
+def filter_entries(entries: list[SitemapEntry], must_contain: str) -> list[SitemapEntry]:
+    """Keep only the pages we want to learn from.
+
+    The Brilliant Directories sitemap mixes real articles with listing pages
+    (home, categories, folders) that hold no answers. Articles all contain
+    '/solutions/articles/' in their URL. An empty filter keeps everything.
+    """
+    if not must_contain:
+        return list(entries)
+    return [e for e in entries if must_contain in e.url]

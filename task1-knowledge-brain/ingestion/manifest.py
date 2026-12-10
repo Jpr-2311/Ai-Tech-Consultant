@@ -100,15 +100,21 @@ class Manifest:
         return diff
 
     # --- progress tracking used by the crawler -----------------------------
-    def to_process(self, limit: int | None = None) -> list[str]:
-        """URLs still needing work (pending first, then failed ones to retry)."""
+    def to_process(self, limit: int | None = None, max_attempts: int = 5) -> list[str]:
+        """URLs still needing work (pending first, then failed ones to retry).
+
+        A page that failed `max_attempts` times is left alone so one broken URL
+        is not retried forever.
+        """
         sql = (
-            "SELECT url FROM pages WHERE status IN ('pending','failed')"
+            "SELECT url FROM pages WHERE status IN ('pending','failed') AND attempts < ?"
             " ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, url"
         )
+        params: list = [max_attempts]
         if limit:
-            sql += f" LIMIT {int(limit)}"
-        return [r["url"] for r in self.db.execute(sql)]
+            sql += " LIMIT ?"
+            params.append(int(limit))
+        return [r["url"] for r in self.db.execute(sql, params)]
 
     def mark_done(self, url: str, content_hash: str) -> None:
         with self.db:

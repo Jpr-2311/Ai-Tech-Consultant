@@ -8,6 +8,7 @@ usage for every call, which the evals need for cost and speed numbers.
 from __future__ import annotations
 
 import asyncio
+import base64
 import os
 import time
 from dataclasses import dataclass
@@ -96,13 +97,76 @@ async def complete(prompt: str, system: str | None = None, *, provider: str | No
     start = time.perf_counter()
     async with httpx.AsyncClient(timeout=timeout) as client:
         if provider == "gemini":
-            model = model or os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+            model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
             out = await _gemini(prompt, system, model, client)
         elif provider == "claude":
-            model = model or os.environ.get("CLAUDE_MODEL", "claude-haiku-4-5")
+            model = model or os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
             out = await _claude(prompt, system, model, client)
         else:
             raise LLMError(f"Unknown LLM_PROVIDER '{provider}' (use gemini or claude)")
+    text, in_tok, out_tok, attempts = out
+    return LLMResult(text, provider, model, int((time.perf_counter() - start) * 1000),
+                     in_tok, out_tok, attempts)
+
+
+async def _gemini_vision(prompt, image: bytes, mime: str, system, model, client):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise LLMError("GEMINI_API_KEY is not set (see .env.example)")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    parts = [{"inlineData": {"mimeType": mime, "data": base64.b64encode(image).decode()}},
+             {"text": prompt}]
+    body: dict = {"contents": [{"role": "user", "parts": parts}]}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    resp, attempts = await _post_with_retry(client, url, json=body, headers={"x-goog-api-key": key})
+    if resp.status_code != 200:
+        raise LLMError(f"Gemini error {resp.status_code}: {resp.text[:300]}")
+    data = resp.json()
+    try:
+        text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+    except (KeyError, IndexError) as exc:
+        raise LLMError(f"Unexpected Gemini response: {str(data)[:300]}") from exc
+    usage = data.get("usageMetadata", {})
+    return text, usage.get("promptTokenCount"), usage.get("candidatesTokenCount"), attempts
+
+
+async def _claude_vision(prompt, image: bytes, mime: str, system, model, client):
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise LLMError("ANTHROPIC_API_KEY is not set (see .env.example)")
+    content = [{"type": "image", "source": {"type": "base64", "media_type": mime,
+                                            "data": base64.b64encode(image).decode()}},
+               {"type": "text", "text": prompt}]
+    body: dict = {"model": model, "max_tokens": 600, "messages": [{"role": "user", "content": content}]}
+    if system:
+        body["system"] = system
+    resp, attempts = await _post_with_retry(
+        client, "https://api.anthropic.com/v1/messages", json=body,
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01"})
+    if resp.status_code != 200:
+        raise LLMError(f"Claude error {resp.status_code}: {resp.text[:300]}")
+    data = resp.json()
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    usage = data.get("usage", {})
+    return text, usage.get("input_tokens"), usage.get("output_tokens"), attempts
+
+
+async def complete_vision(prompt: str, image: bytes, mime: str, system: str | None = None, *,
+                          provider: str | None = None, model: str | None = None,
+                          timeout: float = 90.0) -> LLMResult:
+    """Like complete(), but the model also looks at one image."""
+    provider = (provider or os.environ.get("VISION_PROVIDER") or os.environ.get("LLM_PROVIDER", "gemini")).lower()
+    start = time.perf_counter()
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        if provider == "gemini":
+            model = model or os.environ.get("VISION_MODEL") or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+            out = await _gemini_vision(prompt, image, mime, system, model, client)
+        elif provider == "claude":
+            model = model or os.environ.get("VISION_MODEL") or os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+            out = await _claude_vision(prompt, image, mime, system, model, client)
+        else:
+            raise LLMError(f"Unknown provider '{provider}' (use gemini or claude)")
     text, in_tok, out_tok, attempts = out
     return LLMResult(text, provider, model, int((time.perf_counter() - start) * 1000),
                      in_tok, out_tok, attempts)
