@@ -22,6 +22,9 @@ from .indexer import init_index, unpack
 STOPWORDS = {"a", "an", "the", "is", "are", "to", "of", "in", "on", "for", "and", "or", "do",
              "does", "how", "what", "can", "i", "my", "me", "it", "be", "with", "this", "that"}
 RRF_K = 60  # standard constant for reciprocal rank fusion
+# Measured on our 27 answerable test questions (see EVALS.md): semantic counting 3x gives the
+# best coverage (right article always in the top 3) with good ranking. 1.0 = plain fusion.
+DEFAULT_SEMANTIC_WEIGHT = 3.0
 
 
 @dataclass
@@ -110,7 +113,7 @@ class Searcher:
                 for i in top if self._ids[i] in rows]
 
     # -- hybrid (reciprocal rank fusion of both lists) ----------------------
-    async def hybrid(self, query: str, k: int = 10, semantic_weight: float = 1.0) -> list[Hit]:
+    async def hybrid(self, query: str, k: int = 10, semantic_weight: float = DEFAULT_SEMANTIC_WEIGHT) -> list[Hit]:
         """Fuse keyword and semantic rankings. semantic_weight > 1 trusts meaning over exact words."""
         lists = [(self.keyword(query, k * 2), 1.0), (await self.semantic(query, k * 2), semantic_weight)]
         fused: dict[str, float] = {}

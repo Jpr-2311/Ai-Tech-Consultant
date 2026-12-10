@@ -205,7 +205,7 @@ async def run_retrieval(k: int = 5) -> None:
     cases = load_cases()
     answerable = [c for c in cases if c["expect"] == "answer"]
     rows, summary = [], {"k": k, "modes": {}}
-    for mode in ("keyword", "semantic", "hybrid", "hybrid:2", "hybrid:3"):
+    for mode in ("keyword", "semantic", "hybrid:1", "hybrid:2", "hybrid"):
         ranks, lats = [], []
         for c in answerable:
             t = time.perf_counter()
