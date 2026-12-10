@@ -1,0 +1,27 @@
+# secrets
+.env
+*.key
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# node
+node_modules/
+dist/
+.next/
+# local data
+*.sqlite
+*.sqlite3
+*.db
+task1-knowledge-brain/data/*
+!task1-knowledge-brain/data/.gitkeep
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# editor local-history copies (can contain secrets)
+.history/
+.env.*
+!.env.example
