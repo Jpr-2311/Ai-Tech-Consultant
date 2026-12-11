@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Agent</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --muted:#667085; --line:#e4e7ec; --blue:#2457e6; --green:#0f7b4a; --red:#b42318; --amber:#a15c07; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 8px 0 0; }
+  nav button { border:0; background:none; font:inherit; padding:8px 12px; border-radius:8px; color:var(--muted); cursor:pointer; }
+  nav button.on { background:#e8eefc; color:var(--blue); font-weight:600; }
+  .pill { background:#eef1f6; border-radius:999px; padding:2px 9px; font-size:12px; color:var(--muted); margin-left:6px; }
+  main { max-width:1100px; margin:20px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px){ .grid{ grid-template-columns:1fr; } }
+  h2 { font-size:15px; margin:0 0 8px; } h3 { font-size:13px; margin:12px 0 4px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .mail { white-space:pre-wrap; background:#fafbfc; border:1px solid var(--line); border-radius:8px; padding:10px; max-height:260px; overflow:auto; }
+  textarea { width:100%; min-height:210px; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  button.act { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 14px; cursor:pointer; margin-right:6px; }
+  button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+  button.danger { color:var(--red); }
+  button:disabled { opacity:.5; cursor:default; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:6px; margin:0 4px 4px 0; background:#eef1f6; color:#344054; }
+  .badge.risk { background:#fee4e2; color:var(--red); } .badge.ok { background:#dcfae6; color:var(--green); } .badge.warn { background:#fef0c7; color:var(--amber); }
+  .muted { color:var(--muted); font-size:13px; }
+  table { border-collapse:collapse; width:100%; } th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+  .bar { height:8px; background:#eef1f6; border-radius:4px; overflow:hidden; min-width:90px; } .bar i { display:block; height:100%; background:var(--blue); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  pre { white-space:pre-wrap; background:#fafbfc; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px; overflow:auto; }
+  input[type=text], select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; }
+  #toast { position:fixed; bottom:18px; right:18px; background:#1c2230; color:#fff; padding:10px 14px; border-radius:8px; display:none; max-width:420px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inbox Agent</h1>
+  <nav id="tabs"></nav>
+  <span class="muted" id="status"></span>
+  <span style="flex:1"></span>
+  <label class="muted">Reviewer <input type="text" id="who" size="10"></label>
+</header>
+<main id="view"></main>
+<div id="toast"></div>
+<script>
+// All text from emails and models is untrusted: it is only ever put on the page with textContent.
+const $ = (s) => document.querySelector(s);
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+const api = async (method, url, body) => {
+  const r = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error ? j.error + (j.details ? ': ' + j.details.join('; ') : '') : 'HTTP ' + r.status);
+  return j;
+};
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = 'none'), 4500); }
+const who = $('#who'); who.value = localStorage.getItem('who') || ''; who.addEventListener('input', () => localStorage.setItem('who', who.value));
+const reviewer = () => { if (!who.value.trim()) { toast('Type your name at the top right first.'); who.focus(); throw new Error('no reviewer'); } return who.value.trim(); };
+const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { if (e.message !== 'no reviewer') toast(e.message); } };
+
+const TABS = ['Review', 'Trust', 'Learning', 'Metrics', 'Sent', 'Audit', 'Add email'];
+let tab = 'Review', state = null;
+$('#tabs').append(...TABS.map((t) => el('button', { 'data-t': t, onclick: () => { tab = t; render(); } }, t)));
+
+async function render() {
+  state = await api('GET', '/api/state');
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+  const pend = state.counts.pending_review;
+  document.querySelector('[data-t=Review]').replaceChildren('Review', el('span', { class: 'pill' }, pend));
+  $('#status').textContent = state.working || state.queueLength ? `working… ${state.queueLength} queued` : '';
+  const v = $('#view'); v.replaceChildren();
+  await views[tab](v);
+}
+
+const views = {
+  async Review(v) {
+    const drafts = await api('GET', '/api/drafts?status=pending_review');
+    if (!drafts.length) v.append(el('div', { class: 'card' }, 'Nothing waiting for review. Add an email, or load sample emails from the "Add email" tab.'));
+    const failed = await api('GET', '/api/drafts?status=failed');
+    for (const d of drafts) v.append(draftCard(d));
+    if (failed.length) v.append(el('div', { class: 'card' }, el('h2', {}, 'Could not be drafted (handle manually)'), failed.map((d) => el('div', { class: 'muted' }, `#${d.id} ${d.email ? d.email.subject : ''}: ${d.failure}`))));
+  },
+  async Trust(v) {
+    const r = state.rule;
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'When may the agent send on its own?'),
+      el('p', { class: 'muted' }, `After ${r.streak} unedited approvals in a row for the same kind of email (same category, no risk flags, documentation answered). Any edit or rejection resets the count. About ${r.spotCheckPercent}% of eligible drafts are still held for a human (spot checks); an edited spot check revokes auto mode. Refund, cancellation, complaint, billing, bug, legal/security and spam emails are never sent automatically.`),
+      el('table', {}, el('tr', {}, ['Category', 'Mode', 'Streak', 'Note'].map((h) => el('th', {}, h))),
+        state.autonomy.map((a) => el('tr', {}, el('td', {}, a.category), el('td', {}, el('span', { class: 'badge ' + (a.mode === 'auto' ? 'warn' : '') }, a.mode)),
+          el('td', {}, el('div', { class: 'bar' }, el('i', { style: `width:${Math.min(100, (a.streak / r.streak) * 100)}%` })), `${a.streak} / ${r.streak}`), el('td', { class: 'muted' }, a.note || '')))),
+      el('div', { class: 'row' }, el('button', { class: 'act danger', onclick: guard(async () => { const reason = prompt('Why pause all automatic sending?'); if (!reason) return; await api('POST', '/api/autonomy/revoke-all', { reviewer: reviewer(), reason }); toast('All categories are back to manual review.'); render(); }) }, 'Kill switch: stop all auto-sending'))));
+    const auto = (await api('GET', '/api/drafts?status=auto_sent'));
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Sent automatically'), auto.length ? auto.map((d) => el('div', { class: 'row' }, el('span', {}, `#${d.id} ${d.email ? d.email.subject : ''}`), el('button', { class: 'act danger', onclick: guard(async () => { const reason = prompt('What was wrong with this reply?'); if (!reason) return; await api('POST', `/api/drafts/${d.id}/report-bad`, { reviewer: reviewer(), reason }); toast('Auto mode revoked for ' + d.category); render(); }) }, 'Report bad reply'))) : el('span', { class: 'muted' }, 'Nothing has been sent automatically.')));
+  },
+  async Learning(v) {
+    const { playbooks, lessons } = await api('GET', '/api/playbooks');
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Learn from edits'),
+      el('p', { class: 'muted' }, 'Edits you made become rules. Rules are merged into a candidate playbook, tested against past reviewed emails, and only a person can switch it on. You can roll back at any time.'),
+      el('div', { class: 'row' },
+        el('button', { class: 'act', onclick: guard(async () => { const r = await api('POST', '/api/learning/extract'); toast(`Read ${r.reviewsRead} edits, ${r.lessonsAdded} lessons (${r.rejectedUnsafe} unsafe ones refused).`); render(); }) }, '1. Extract lessons from edits'),
+        el('button', { class: 'act', onclick: guard(async () => { const r = await api('POST', '/api/learning/propose'); toast(r.proposed ? `Candidate playbook #${r.proposed.id} created.` : r.message); render(); }) }, '2. Propose new playbook'),
+        el('button', { class: 'act danger', onclick: guard(async () => { const reason = prompt('Why roll back?'); if (!reason) return; await api('POST', '/api/playbooks/rollback', { reviewer: reviewer(), reason }); toast('Rolled back.'); render(); }) }, 'Roll back active playbook')),
+      el('h3', {}, 'Lessons waiting to be used'), lessons.length ? lessons.map((l) => el('div', { class: 'muted' }, `[${l.category}] ${l.rule}`)) : el('span', { class: 'muted' }, 'none')));
+    for (const p of playbooks) {
+      const ev = p.evalJson ? JSON.parse(p.evalJson) : null;
+      v.append(el('div', { class: 'card' }, el('h2', {}, `Playbook #${p.id} `, el('span', { class: 'badge ' + (p.status === 'active' ? 'ok' : p.status === 'rejected' ? 'risk' : '') }, p.status)),
+        el('div', { class: 'muted' }, `${p.createdAt}${p.parentId ? ' · based on #' + p.parentId : ''}${p.note ? ' · ' + p.note : ''}`), el('pre', {}, p.content),
+        ev && el('div', {}, el('h3', {}, 'Test result: ' + ev.decision.toUpperCase()), el('pre', {}, evalText(ev))),
+        p.status === 'candidate' && el('div', { class: 'row' },
+          el('button', { class: 'act', onclick: guard(async () => { toast('Testing against past reviews… this takes a minute.'); await api('POST', `/api/playbooks/${p.id}/evaluate`); render(); }) }, '3. Test it'),
+          ev && ev.decision === 'pass' && el('button', { class: 'act primary', onclick: guard(async () => { await api('POST', `/api/playbooks/${p.id}/activate`, { reviewer: reviewer() }); toast('Activated. All categories need to earn trust again.'); render(); }) }, '4. Activate'))));
+    }
+  },
+  async Metrics(v) {
+    const { metrics } = await api('GET', '/api/playbooks');
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Is it getting better?'), el('p', { class: 'muted' }, 'Per playbook version: how many drafts humans reviewed, how many were sent unchanged, and how much the rest were rewritten (0 = untouched, 1 = completely rewritten).'),
+      metrics.length ? el('table', {}, el('tr', {}, ['Playbook', 'Reviewed', 'Unedited', 'Edited', 'Rejected', 'Mean rewrite'].map((h) => el('th', {}, h))),
+        metrics.map((m) => el('tr', {}, el('td', {}, '#' + m.playbookVersion), el('td', {}, m.reviewed), el('td', {}, pct(m.uneditedRate)), el('td', {}, pct(m.editedRate)), el('td', {}, pct(m.rejectedRate)), el('td', {}, m.meanEditRatio === null ? '–' : m.meanEditRatio)))) : 'No reviews yet.'));
+  },
+  async Sent(v) {
+    const rows = await api('GET', '/api/outbox');
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Outbox (simulated: nothing leaves this computer)'), rows.length ? rows.map((r) => el('div', { class: 'card' }, el('div', { class: 'muted' }, `to ${r.to_addr} · ${r.mode} · ${r.sent_at}`), el('b', {}, r.subject), el('div', { class: 'mail' }, r.body))) : 'Empty.'));
+  },
+  async Audit(v) {
+    const rows = await api('GET', '/api/audit');
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Audit log (newest first)'), el('table', {}, rows.map((r) => el('tr', {}, el('td', { class: 'muted' }, r.ts.replace('T', ' ').slice(0, 19)), el('td', {}, r.actor), el('td', {}, r.event), el('td', { class: 'muted' }, r.ref || ''), el('td', { class: 'muted' }, JSON.stringify(r.detail).slice(0, 160)))))));
+  },
+  async 'Add email'(v) {
+    const f = el('input', { type: 'text', size: 30, placeholder: 'customer@example.com' }), s = el('input', { type: 'text', size: 40, placeholder: 'Subject' }), b = el('textarea', { placeholder: 'Email text…' });
+    const split = el('select', {}, ['dev', 'holdout', 'all'].map((x) => el('option', { value: x }, x))), limit = el('input', { type: 'text', size: 3, value: '10' });
+    v.append(el('div', { class: 'card' }, el('h2', {}, 'Paste a customer email'), el('div', { class: 'row' }, f, s), b, el('div', { class: 'row' }, el('button', { class: 'act primary', onclick: guard(async () => { await api('POST', '/api/emails', { from: f.value, subject: s.value, body: b.value }); toast('Queued. It will appear in Review.'); b.value = ''; }) }, 'Draft a reply'))),
+      el('div', { class: 'card' }, el('h2', {}, 'Load the sample emails'), el('p', { class: 'muted' }, 'The 60 written test emails. "dev" is for building and learning; "holdout" is kept aside for honest testing.'), el('div', { class: 'row' }, split, 'how many', limit, el('button', { class: 'act', onclick: guard(async () => { await api('POST', '/api/emails/sample', { split: split.value, limit: Number(limit.value) }); toast('Loading in the background…'); }) }, 'Load'))));
+  },
+};
+
+const pct = (x) => Math.round(x * 100) + '%';
+function evalText(ev) {
+  const f = (s) => `seen-edits closeness ${s.seenCloseness ?? '–'} · unseen ${s.unseenCloseness ?? '–'} · safety guards passed ${pct(s.guardPassRate)}`;
+  return `Cases: ${ev.casesSeen} it learned from, ${ev.casesUnseen} it did not\nCurrent playbook:   ${f(ev.active)}\nCandidate playbook: ${f(ev.candidate)}\n` + (ev.reasons.length ? 'Blocked because: ' + ev.reasons.join('; ') : 'No regressions found.');
+}
+
+function draftCard(d) {
+  const ta = el('textarea', {}); ta.value = d.reply;
+  const flags = d.riskFlags.map((f) => el('span', { class: 'badge risk' }, f));
+  const guards = d.guard.violations.map((x) => el('div', { class: 'badge warn' }, 'guard: ' + x));
+  const kb = d.kb;
+  const act = (action) => guard(async () => {
+    let reason;
+    if (action === 'reject') { reason = prompt('Why reject this draft?'); if (!reason) return; }
+    await api('POST', `/api/drafts/${d.id}/review`, { action: action === 'approve' && ta.value.trim() !== d.reply.trim() ? 'edit' : action, finalText: ta.value, reviewer: reviewer(), reason });
+    toast(action === 'reject' ? 'Rejected.' : 'Sent.'); render();
+  });
+  return el('div', { class: 'card' },
+    el('div', {}, el('b', {}, `#${d.id} · ${d.email ? d.email.subject : ''}`), ' ', el('span', { class: 'badge' }, d.category), el('span', { class: 'badge' }, d.triage.urgency + ' urgency'), flags),
+    el('div', { class: 'grid' },
+      el('div', {}, el('h3', {}, 'Customer email'), el('div', { class: 'muted' }, 'From ' + (d.email ? d.email.from : '')), el('div', { class: 'mail' }, d.email ? d.email.body : ''),
+        el('h3', {}, 'What the agent understood'), el('div', {}, d.triage.summary),
+        el('h3', {}, 'Knowledge base'), kb ? el('div', {}, el('span', { class: 'badge ' + (kb.status === 'answered' ? 'ok' : 'warn') }, kb.status), kb.sources.map((s) => el('div', { class: 'muted' }, `[${s.n}] ${s.title}`)), kb.escalation_id ? el('div', { class: 'muted' }, 'Expert task opened: #' + kb.escalation_id) : null) : el('span', { class: 'muted' }, 'not asked or unavailable')),
+      el('div', {}, el('h3', {}, 'Draft reply (edit freely)'), ta, guards,
+        el('div', { class: 'muted' }, `Why a human sees this: ${d.dispatchReason} · playbook #${d.playbookVersion} · ${d.model}`),
+        el('div', { class: 'row' }, el('button', { class: 'act primary', onclick: act('approve') }, 'Send'), el('button', { class: 'act danger', onclick: act('reject') }, 'Reject')))));
+}
+
+render(); setInterval(() => { if (state && (state.working || state.queueLength) && tab === 'Review') render(); }, 4000);
+</script>
+</body>
+</html>

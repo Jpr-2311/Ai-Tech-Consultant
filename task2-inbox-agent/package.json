@@ -1,0 +1,19 @@
+{
+  "name": "inbox-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\"",
+    "eval": "node evals/run.ts"
+  },
+  "dependencies": {
+    "zod": "file:vendor/zod"
+  },
+  "devDependencies": {}
+}
