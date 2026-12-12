@@ -25,3 +25,5 @@ Thumbs.db
 .history/
 .env.*
 !.env.example
+.servers.pid
+nvidia_models.txt
