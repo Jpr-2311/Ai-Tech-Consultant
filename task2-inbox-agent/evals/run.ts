@@ -23,8 +23,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const arg = (name: string, d?: string) => { const i = process.argv.indexOf(`--${name}`); return i > -1 ? process.argv[i + 1] : d; };
 
 const cfg = loadConfig();
-const provider = (arg("provider", cfg.provider) ?? "gemini") as "gemini" | "claude";
-const model = arg("model") ?? (provider === "gemini" ? cfg.geminiModel : cfg.claudeModel);
+const provider = (arg("provider", cfg.provider) ?? "gemini") as "gemini" | "claude" | "nvidia";
+const model = arg("model") ?? (provider === "gemini" ? cfg.geminiModel : provider === "nvidia" ? cfg.nvidiaModel : cfg.claudeModel);
 const split = arg("split", "dev") ?? "dev";
 const limit = Number(arg("limit", "999"));
 const delayMs = Number(arg("delay", "4000"));

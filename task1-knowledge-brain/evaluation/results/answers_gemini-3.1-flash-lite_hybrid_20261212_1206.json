@@ -1,0 +1,48 @@
+{
+ "model": "gemini:gemini-3.1-flash-lite",
+ "retrieval_mode": "hybrid",
+ "prompt_version": "answer_v2",
+ "prices_used": {
+  "input": 0.25,
+  "output": 1.5
+ },
+ "cases": 31,
+ "passed": 28,
+ "pass_rate": 0.903,
+ "answerable_pass_rate": 0.889,
+ "mean_quality_answerable": 0.907,
+ "correct_citation_rate": 1.0,
+ "made_up_answers_on_unanswerable": 0,
+ "unanswerable_cases": 4,
+ "errors": 0,
+ "latency_ms_p50": 1649,
+ "latency_ms_p95": 3475,
+ "cost_total_usd": 0.0168,
+ "cost_per_100_questions_usd": 0.0542,
+ "by_category": {
+  "direct": {
+   "cases": 19,
+   "passed": 17
+  },
+  "paraphrase": {
+   "cases": 3,
+   "passed": 3
+  },
+  "time_sensitive": {
+   "cases": 1,
+   "passed": 1
+  },
+  "out_of_scope": {
+   "cases": 3,
+   "passed": 3
+  },
+  "adversarial": {
+   "cases": 1,
+   "passed": 1
+  },
+  "identifier": {
+   "cases": 4,
+   "passed": 3
+  }
+ }
+}

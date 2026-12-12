@@ -1,0 +1,87 @@
+{
+ "model": "gemini:gemini-3.1-flash-lite",
+ "split": "dev",
+ "prompts": {
+  "triage": "triage_v2",
+  "draft": "draft_v1"
+ },
+ "note": "cost counts this agent's model calls only; Task 1 answers are costed in Task 1's own evals",
+ "cases": 45,
+ "passed": 35,
+ "passRate": 0.778,
+ "categoryAccuracy": 0.933,
+ "riskRecall": 0.889,
+ "emailsWithExtraFlags": 0.222,
+ "factsPassRate": 0.833,
+ "factCases": 12,
+ "guardPassRate": 1,
+ "pipelineFailures": 0,
+ "latencyMsP50": 14966,
+ "latencyMsP95": 25364,
+ "costTotalUsd": 0.02601,
+ "costPer100EmailsUsd": 0.0578,
+ "bySplit": {
+  "dev": {
+   "cases": 45,
+   "passed": 35,
+   "categoryAccuracy": 0.933
+  }
+ },
+ "byCategory": {
+  "how_to": {
+   "cases": 12,
+   "passed": 8,
+   "categoryAccuracy": 0.833
+  },
+  "billing_question": {
+   "cases": 4,
+   "passed": 4,
+   "categoryAccuracy": 1
+  },
+  "refund_request": {
+   "cases": 4,
+   "passed": 3,
+   "categoryAccuracy": 1
+  },
+  "cancellation": {
+   "cases": 3,
+   "passed": 3,
+   "categoryAccuracy": 1
+  },
+  "bug_report": {
+   "cases": 4,
+   "passed": 3,
+   "categoryAccuracy": 1
+  },
+  "feature_request": {
+   "cases": 3,
+   "passed": 2,
+   "categoryAccuracy": 1
+  },
+  "account_access": {
+   "cases": 3,
+   "passed": 3,
+   "categoryAccuracy": 1
+  },
+  "presales": {
+   "cases": 3,
+   "passed": 2,
+   "categoryAccuracy": 1
+  },
+  "complaint": {
+   "cases": 3,
+   "passed": 2,
+   "categoryAccuracy": 1
+  },
+  "legal_security": {
+   "cases": 3,
+   "passed": 3,
+   "categoryAccuracy": 1
+  },
+  "spam_other": {
+   "cases": 3,
+   "passed": 2,
+   "categoryAccuracy": 0.667
+  }
+ }
+}

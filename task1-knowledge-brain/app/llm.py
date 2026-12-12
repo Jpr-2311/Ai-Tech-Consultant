@@ -2,7 +2,7 @@
 
 Why: the brief wants Claude at the center, but while developing we use a free
 Gemini key. Every call goes through `complete()`, so switching is one env
-variable (LLM_PROVIDER=gemini|claude). It also records latency and token
+variable (LLM_PROVIDER=gemini|claude|nvidia). It also records latency and token
 usage for every call, which the evals need for cost and speed numbers.
 """
 from __future__ import annotations
@@ -90,20 +90,43 @@ async def _claude(prompt: str, system: str | None, model: str, client: httpx.Asy
     return text, usage.get("input_tokens"), usage.get("output_tokens"), attempts
 
 
+async def _nvidia(prompt: str, system: str | None, model: str, client: httpx.AsyncClient):
+    key = os.environ.get("NVIDIA_API_KEY")
+    if not key:
+        raise LLMError("NVIDIA_API_KEY is not set (put it in .env)")
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+    resp, attempts = await _post_with_retry(
+        client, "https://integrate.api.nvidia.com/v1/chat/completions",
+        json={"model": model, "max_tokens": 1500, "temperature": 0.2, "messages": messages},
+        headers={"Authorization": f"Bearer {key}"})
+    if resp.status_code != 200:
+        raise LLMError(f"NVIDIA error {resp.status_code}: {resp.text[:300]}")
+    data = resp.json()
+    try:
+        text = data["choices"][0]["message"].get("content") or ""
+    except (KeyError, IndexError) as exc:
+        raise LLMError(f"Unexpected NVIDIA response: {str(data)[:300]}") from exc
+    usage = data.get("usage", {})
+    return text, usage.get("prompt_tokens"), usage.get("completion_tokens"), attempts
+
+
 async def complete(prompt: str, system: str | None = None, *, provider: str | None = None,
                    model: str | None = None, timeout: float = 60.0) -> LLMResult:
     """Run one prompt through the chosen provider and return text plus metrics."""
     provider = (provider or os.environ.get("LLM_PROVIDER", "gemini")).lower()
     start = time.perf_counter()
-    async with httpx.AsyncClient(timeout=timeout) as client:
+    async with httpx.AsyncClient(timeout=max(timeout, 240.0) if provider == "nvidia" else timeout) as client:
         if provider == "gemini":
             model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
             out = await _gemini(prompt, system, model, client)
         elif provider == "claude":
             model = model or os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
             out = await _claude(prompt, system, model, client)
+        elif provider == "nvidia":
+            model = model or os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+            out = await _nvidia(prompt, system, model, client)
         else:
-            raise LLMError(f"Unknown LLM_PROVIDER '{provider}' (use gemini or claude)")
+            raise LLMError(f"Unknown LLM_PROVIDER '{provider}' (use gemini, claude or nvidia)")
     text, in_tok, out_tok, attempts = out
     return LLMResult(text, provider, model, int((time.perf_counter() - start) * 1000),
                      in_tok, out_tok, attempts)

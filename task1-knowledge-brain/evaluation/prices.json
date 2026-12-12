@@ -1,7 +1,37 @@
 {
-  "_note": "USD per 1M tokens, list prices checked 2026-12-10 (Anthropic and Google pricing pages as reported by third-party trackers; re-check before final submission).",
-  "claude-haiku-5-5":      {"input": 0.10, "output": 0.50, "note": "prompts up to 100K tokens"},
-  "claude-sonnet-5-5":     {"input": 2.00, "output": 10.00},
-  "claude-opus-5-5":       {"input": 4.00, "output": 20.00},
-  "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50, "note": "free tier costs $0 in practice; list price used for comparison"}
+  "_note": "USD per 1M tokens, list prices. Claude prices checked on the official Anthropic pricing page on 2026-12-12; Gemini prices from Google's page on 2026-12-11. Re-check before final submission.",
+  "claude-haiku-5-5": {
+    "input": 0.1,
+    "output": 0.5,
+    "note": "prompts up to 100K tokens"
+  },
+  "claude-sonnet-5-5": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "claude-opus-5-5": {
+    "input": 4.0,
+    "output": 20.0
+  },
+  "gemini-3.5-flash-lite": {
+    "input": 0.3,
+    "output": 2.5,
+    "note": "free tier costs $0 in practice; list price used for comparison"
+  },
+  "gemini-3.5-flash": {
+    "input": 1.5,
+    "output": 9.0
+  },
+  "gemini-3.1-flash-lite": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "gemini-2.5-flash": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "gemini-2.5-flash-lite": {
+    "input": 0.1,
+    "output": 0.4
+  }
 }

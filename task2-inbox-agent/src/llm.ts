@@ -6,7 +6,7 @@
  */
 import type { ZodType } from "zod";
 
-export type Provider = "gemini" | "claude";
+export type Provider = "gemini" | "claude" | "nvidia";
 
 export interface LlmCall {
   system: string;
@@ -46,12 +46,12 @@ const defaultDeps = (): LlmDeps => ({
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 });
 
-async function postWithRetry(deps: LlmDeps, url: string, init: RequestInit): Promise<{ res: Response; attempts: number }> {
+async function postWithRetry(deps: LlmDeps, url: string, init: RequestInit, timeoutMs = 60_000): Promise<{ res: Response; attempts: number }> {
   let last = "unknown";
   let wait = 0;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
-      const res = await deps.fetchImpl(url, { ...init, signal: AbortSignal.timeout(60_000) });
+      const res = await deps.fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
       if (!RETRY_STATUS.has(res.status)) return { res, attempts: attempt };
       last = `HTTP ${res.status}`;
       // Rate limits (429) need a long pause: the free tier counts calls per minute.
@@ -67,6 +67,7 @@ async function postWithRetry(deps: LlmDeps, url: string, init: RequestInit): Pro
 }
 
 export function defaultModel(provider: Provider, env: NodeJS.ProcessEnv): string {
+  if (provider === "nvidia") return env["NVIDIA_MODEL"] ?? "nvidia/nemotron-3.5-lightning-30b-a3b";
   return provider === "gemini" ? (env["GEMINI_MODEL"] ?? "gemini-3.5-flash-lite") : (env["CLAUDE_MODEL"] ?? "claude-haiku-5-5");
 }
 
@@ -131,7 +132,36 @@ export async function complete(call: LlmCall, deps: LlmDeps = defaultDeps()): Pr
       attempts,
     };
   }
-  throw new LlmError(`Unknown provider '${String(provider)}' (use gemini or claude)`);
+  if (provider === "nvidia") {
+    const key = deps.env["NVIDIA_API_KEY"];
+    if (!key) throw new LlmError("NVIDIA_API_KEY is not set (put it in .env)");
+    const { res, attempts } = await postWithRetry(deps, "https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model,
+        max_tokens: call.maxOutputTokens ?? 1500,
+        temperature: 0.2,
+        messages: [{ role: "system", content: call.system }, { role: "user", content: call.prompt }],
+      }),
+ }, 240_000);
+    if (!res.ok) throw new LlmError(`NVIDIA error ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    const data = (await res.json()) as {
+      choices?: { message?: { content?: string | null } }[];
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
+    const msg = data.choices?.[0]?.message;
+    if (!msg) throw new LlmError(`Unexpected NVIDIA response: ${JSON.stringify(data).slice(0, 300)}`);
+    return {
+      text: msg.content ?? "",
+      provider, model,
+      latencyMs: Math.round(performance.now() - started),
+      inputTokens: data.usage?.prompt_tokens ?? null,
+      outputTokens: data.usage?.completion_tokens ?? null,
+      attempts,
+    };
+  }
+  throw new LlmError(`Unknown provider '${String(provider)}' (use gemini, claude or nvidia)`);
 }
 
 /** Pull the first JSON object out of a reply, tolerating ```json fences and chatter around it. */

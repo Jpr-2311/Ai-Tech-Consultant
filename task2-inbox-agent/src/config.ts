@@ -24,9 +24,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
   return {
     kbUrl: env["KB_URL"] ?? "http://localhost:8000",
     kbApiKey: env["KB_API_KEY"] || undefined,
-    provider: (env["INBOX_LLM_PROVIDER"] ?? env["LLM_PROVIDER"] ?? "gemini") as "gemini" | "claude",
+    provider: (env["INBOX_LLM_PROVIDER"] ?? env["LLM_PROVIDER"] ?? "gemini") as "gemini" | "claude" | "nvidia",
     geminiModel: env["GEMINI_MODEL"] ?? "gemini-3.5-flash-lite",
     claudeModel: env["CLAUDE_MODEL"] ?? "claude-haiku-5-5",
+    nvidiaModel: env["NVIDIA_MODEL"] ?? "nvidia/nemotron-3.5-lightning-30b-a3b",
     dbPath: env["INBOX_DB_PATH"] ?? "data/inbox.sqlite",
     port: num(env["INBOX_PORT"], 3000),
     autoSendThreshold: num(env["AUTO_SEND_THRESHOLD"], 20),
