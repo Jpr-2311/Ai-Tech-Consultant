@@ -1,0 +1,51 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "label": "flashlite35",
+ "cases": 67,
+ "passed": 24,
+ "passRate": 0.358,
+ "byCategory": {
+  "extraction": {
+   "cases": 45,
+   "passed": 15
+  },
+  "constraints": {
+   "cases": 5,
+   "passed": 2
+  },
+  "scope": {
+   "cases": 5,
+   "passed": 1
+  },
+  "estimate": {
+   "cases": 2,
+   "passed": 2
+  },
+  "proposal": {
+   "cases": 1,
+   "passed": 1
+  },
+  "feasibility": {
+   "cases": 1,
+   "passed": 1
+  },
+  "diff": {
+   "cases": 5,
+   "passed": 0
+  },
+  "robustness": {
+   "cases": 2,
+   "passed": 2
+  },
+  "long_transcript": {
+   "cases": 1,
+   "passed": 0
+  }
+ },
+ "pipelineRuns": 5,
+ "runsCrashed": 2,
+ "runLatencyMsMedian": 61847,
+ "runLatencyMsMax": 87650,
+ "costTotalUsd": 0.0517,
+ "costPerRunUsd": 0.0172
+}

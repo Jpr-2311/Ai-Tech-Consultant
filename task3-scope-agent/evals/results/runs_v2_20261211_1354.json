@@ -1,0 +1,2312 @@
+{
+ "harbor1": {
+  "status": "needs_changes",
+  "review_issues": [
+   {
+    "severity": "warning",
+    "message": "the high-end price ($19,734) is above the budget ceiling ($18,000)"
+   },
+   {
+    "severity": "warning",
+    "message": "2 open question(s) could change the scope or price"
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal omits the 'Events calendar with RSVP functionality' (m1-R10) from the 'What is included' section, despite it being an active requirement."
+   }
+  ],
+  "scope_problems": [],
+  "estimate_notes": [],
+  "totals": {
+   "low_hours": 82.2,
+   "likely_hours": 153.7,
+   "high_hours": 263.1,
+   "contingency_pct": 15,
+   "pm_pct": 10,
+   "rate_usd": 75,
+   "price_low": 6167,
+   "price_likely": 11527,
+   "price_high": 19734,
+   "budget_usd": 18000,
+   "within_budget": true,
+   "over_by_usd": 0
+  },
+  "diff": {
+   "baseline_version": null,
+   "added": [
+    {
+     "item_id": "S01",
+     "title": "Member Directory",
+     "detail": "",
+     "because": [
+      "m1-R01"
+     ]
+    },
+    {
+     "item_id": "S02",
+     "title": "Member Profiles",
+     "detail": "",
+     "because": [
+      "m1-R02"
+     ]
+    },
+    {
+     "item_id": "S03",
+     "title": "Self-Service Editing",
+     "detail": "",
+     "because": [
+      "m1-R03"
+     ]
+    },
+    {
+     "item_id": "S04",
+     "title": "Authentication System",
+     "detail": "",
+     "because": [
+      "m1-R04"
+     ]
+    },
+    {
+     "item_id": "S05",
+     "title": "Subscription System",
+     "detail": "",
+     "because": [
+      "m1-R05"
+     ]
+    },
+    {
+     "item_id": "S06",
+     "title": "Stripe Integration",
+     "detail": "",
+     "because": [
+      "m1-R07"
+     ]
+    },
+    {
+     "item_id": "S07",
+     "title": "Data Migration",
+     "detail": "",
+     "because": [
+      "m1-R08",
+      "m1-R09"
+     ]
+    },
+    {
+     "item_id": "S08",
+     "title": "Automated Notifications",
+     "detail": "",
+     "because": [
+      "m1-R11"
+     ]
+    },
+    {
+     "item_id": "S09",
+     "title": "Profile Contact Form",
+     "detail": "",
+     "because": [
+      "m1-R12"
+     ]
+    },
+    {
+     "item_id": "S10",
+     "title": "SEO Landing Pages",
+     "detail": "",
+     "because": [
+      "m1-R15"
+     ]
+    },
+    {
+     "item_id": "S11",
+     "title": "Staff Training",
+     "detail": "",
+     "because": [
+      "m1-R17"
+     ]
+    }
+   ],
+   "modified": [],
+   "removed": [],
+   "out_of_scope_added": [
+    "Star ratings and reviews",
+    "Native mobile app",
+    "QuickBooks integration"
+   ],
+   "hours_before": null,
+   "hours_after": 121.5,
+   "price_before": null,
+   "price_after": 11527
+  },
+  "scope_items": [
+   {
+    "id": "S01",
+    "title": "Member Directory",
+    "requirement_ids": [
+     "m1-R01"
+    ]
+   },
+   {
+    "id": "S02",
+    "title": "Member Profiles",
+    "requirement_ids": [
+     "m1-R02"
+    ]
+   },
+   {
+    "id": "S03",
+    "title": "Self-Service Editing",
+    "requirement_ids": [
+     "m1-R03"
+    ]
+   },
+   {
+    "id": "S04",
+    "title": "Authentication System",
+    "requirement_ids": [
+     "m1-R04"
+    ]
+   },
+   {
+    "id": "S05",
+    "title": "Subscription System",
+    "requirement_ids": [
+     "m1-R05"
+    ]
+   },
+   {
+    "id": "S06",
+    "title": "Stripe Integration",
+    "requirement_ids": [
+     "m1-R07"
+    ]
+   },
+   {
+    "id": "S07",
+    "title": "Data Migration",
+    "requirement_ids": [
+     "m1-R08",
+     "m1-R09"
+    ]
+   },
+   {
+    "id": "S08",
+    "title": "Automated Notifications",
+    "requirement_ids": [
+     "m1-R11"
+    ]
+   },
+   {
+    "id": "S09",
+    "title": "Profile Contact Form",
+    "requirement_ids": [
+     "m1-R12"
+    ]
+   },
+   {
+    "id": "S10",
+    "title": "SEO Landing Pages",
+    "requirement_ids": [
+     "m1-R15"
+    ]
+   },
+   {
+    "id": "S11",
+    "title": "Staff Training",
+    "requirement_ids": [
+     "m1-R17"
+    ]
+   }
+  ],
+  "out_of_scope": [
+   "Star ratings and reviews",
+   "Native mobile app",
+   "QuickBooks integration"
+  ],
+  "open_questions": [
+   "Does the platform support featured placement for Premier tier members?",
+   "How should the events calendar with RSVP functionality be implemented?"
+  ],
+  "requirements": [
+   {
+    "id": "m1-R01",
+    "status": "active",
+    "text": "Public member directory with search by trade, city, and ZIP code with a 25-mile radius",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R02",
+    "status": "active",
+    "text": "Member profile pages with logo, photos, services, opening hours, phone, and website",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R03",
+    "status": "active",
+    "text": "Member self-service profile editing",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R04",
+    "status": "active",
+    "text": "Member login system with email/password and email-based password reset",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R05",
+    "status": "active",
+    "text": "Three-tier membership subscription system (Basic: free, Pro: 29/mo, Premier: 79/mo)",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R06",
+    "status": "active",
+    "text": "Featured placement for Premier tier members in search results",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R07",
+    "status": "active",
+    "text": "Stripe integration for recurring monthly payments",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R08",
+    "status": "active",
+    "text": "Import 812 member records from existing spreadsheet",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R09",
+    "status": "active",
+    "text": "Import 300 member logos from old server via FTP",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R10",
+    "status": "active",
+    "text": "Events calendar with RSVP functionality",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R11",
+    "status": "active",
+    "text": "Automated welcome email and failed-payment notification email",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R12",
+    "status": "active",
+    "text": "Contact form on each member profile",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R13",
+    "status": "deferred",
+    "text": "Star ratings and reviews on profiles",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R14",
+    "status": "out_of_scope",
+    "text": "Native iOS and Android mobile app",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R15",
+    "status": "active",
+    "text": "Landing pages for each trade and city combination for SEO",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R16",
+    "status": "future",
+    "text": "QuickBooks integration",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R17",
+    "status": "active",
+    "text": "Staff training session on managing members and content",
+    "platform_check": false
+   }
+  ],
+  "feasibility": [
+   {
+    "requirement_id": "m1-R01",
+    "verdict": "supported",
+    "explanation": "The platform supports searching by trade, city, and ZIP code with a configurable search radius of 25 miles via the Search Settings menu.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000074107-settings-general-settings-search-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R03",
+    "verdict": "custom_needed",
+    "explanation": "The provided documentation only describes how to edit URLs for specific system pages, not how to enable self-service profile editing for members.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000100652-edit-member-url-dashboard-internal-pages",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095291-changelog-july-2023",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095689-changelog-august-2023"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R04",
+    "verdict": "supported",
+    "explanation": "The platform supports email/password login and password resets, provided the 'Encrypt Member Passwords' installer has been run.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109013-encrypt-member-passwords-dashboard-installer"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R05",
+    "verdict": "supported",
+    "explanation": "The platform supports multiple membership tiers with free or paid options, though specific pricing amounts must be configured manually by the administrator.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000008873-how-to-manually-bill-a-member-create-a-subscription-for-a-member"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R06",
+    "verdict": "unknown",
+    "explanation": "The provided documentation does not confirm if the platform supports featured placement for specific membership tiers.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000093715-changelog-august-2021"
+    ],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R07",
+    "verdict": "supported",
+    "explanation": "Stripe integration for recurring monthly payments is supported and can be configured within the Membership Plans settings.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000006843-supported-payment-gateways",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046485-setting-up-recurring-payments",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000019819-guide-7-how-to-connect-payment-gateway-to-process-payments"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R10",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R11",
+    "verdict": "partial",
+    "explanation": "Automated failed-payment notifications are supported, but the documentation does not confirm a built-in automated welcome email feature.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000110341-settings-advanced-settings-sign-ups-billing"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R15",
+    "verdict": "partial",
+    "explanation": "The platform allows for SEO configuration of search result pages, but the documentation does not explicitly confirm the ability to automatically generate landing pages for every trade and city combination.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000002919-seo-settings-faq",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000086439-set-up-pretty-urls-with-google-maps",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046627-design-settings-search-results-pages"
+    ],
+    "needs_human": false
+   }
+  ],
+  "usage": {
+   "calls": {
+    "analyst": 1,
+    "feasibility": 1,
+    "scope": 1,
+    "estimator": 1,
+    "proposal": 1,
+    "reviewer": 1
+   },
+   "input_tokens": {
+    "analyst": 2413,
+    "feasibility": 1538,
+    "scope": 2428,
+    "estimator": 1710,
+    "proposal": 725,
+    "reviewer": 1756
+   },
+   "output_tokens": {
+    "analyst": 820,
+    "feasibility": 352,
+    "scope": 1270,
+    "estimator": 412,
+    "proposal": 317,
+    "reviewer": 46
+   },
+   "latency_ms": 73108,
+   "models": {
+    "analyst": "gemini:gemini-3.1-flash-lite",
+    "feasibility": "gemini:gemini-3.1-flash-lite",
+    "scope": "gemini:gemini-3.1-flash-lite",
+    "estimator": "gemini:gemini-3.1-flash-lite",
+    "proposal": "gemini:gemini-3.1-flash-lite",
+    "reviewer": "gemini:gemini-3.1-flash-lite"
+   }
+  },
+  "prompts": {
+   "analyst": "analyst_v2",
+   "merge": "merge_v1",
+   "feasibility": "feas_v1",
+   "scope": "scope_v1",
+   "estimator": "est_v1",
+   "proposal": "proposal_v1",
+   "reviewer": "review_v1"
+  },
+  "proposal_md": "# Proposal for harbor (version 1)\n\n## Summary\n\nWe are building a comprehensive membership platform for your organization that connects users with local professionals. This system includes a searchable directory, secure member profiles, and automated tools to manage subscriptions and communications.\n\n## What is included\n\n| # | Deliverable | What you get | Effort (hours, likely) |\n|---|---|---|---|\n| S01 | Member Directory | Visitors can search for members using their trade, city, or a 25-mile radius around their ZIP code. | 4.3 |\n| S02 | Member Profiles | Each member receives a profile page displaying their logo, photos, services, business hours, phone number, and website. | 4.3 |\n| S03 | Self-Service Editing | Members can log in to update and manage their own profile information directly through the website. | 22.0 |\n| S04 | Authentication System | We will implement a secure login system that allows members to access their accounts using an email and password. | 4.3 |\n| S05 | Subscription System | The platform features a three-tier subscription model offering Basic, Pro, and Premier membership levels. | 4.3 |\n| S06 | Stripe Integration | We will integrate Stripe to securely process and manage recurring monthly membership payments. | 13.3 |\n| S07 | Data Migration | We will import 812 existing member records and 300 member logos from your current spreadsheet and server. | 15.0 |\n| S08 | Automated Notifications | The system will automatically send welcome emails to new members and notifications if a payment fails. | 22.0 |\n| S09 | Profile Contact Form | Each member profile will include a contact form, allowing visitors to reach out to them directly. | 4.3 |\n| S10 | SEO Landing Pages | We will build an automated system to generate landing pages for every trade and city combination to improve your search engine visibility. | 25.3 |\n| S11 | Staff Training | We will provide a training session to teach your staff how to manage member accounts and website content. | 2.2 |\n\n## Things to know\n\n- **Self-Service Editing:** The provided documentation only describes how to edit URLs for specific system pages, not how to enable self-service profile editing for members.\n- **Automated Notifications:** Automated failed-payment notifications are supported, but the documentation does not confirm a built-in automated welcome email feature.\n- **SEO Landing Pages:** The platform allows for SEO configuration of search result pages, but the documentation does not explicitly confirm the ability to automatically generate landing pages for every trade and city combination.\n\n## Not included\n\n- **Star ratings and reviews:** Deferred to a later phase.\n- **Native mobile app:** Out of scope for this project.\n- **QuickBooks integration:** Future requirement.\n\n## Still to be decided\n\n- Does the platform support featured placement for Premier tier members?\n- How should the events calendar with RSVP functionality be implemented?\n\n## Assumptions\n\n- Client will provide a clean CSV/Excel file for the 812 member records.\n- Client will provide FTP credentials for the logo migration.\n- Client will provide the Stripe API keys.\n\n## Price and timeline\n\n- Estimated effort: 154 hours likely (range 82 to 263), including 10% project management and 15% contingency.\n- Rate: $75 per hour.\n- **Price: about $11,527** (range $6,167 to $19,734).\n- Your stated budget ceiling: $18,000.\n- Target timeline: 10 weeks (2026-01-24).\n\n## Next steps\n\n1. You review this proposal and tell us what to change.\n2. We confirm the open questions above.\n3. We agree the final scope in writing before work starts.\n"
+ },
+ "harbor2": {
+  "status": "needs_changes",
+  "review_issues": [
+   {
+    "severity": "warning",
+    "message": "the high-end price ($20,778) is above the budget ceiling ($18,000)"
+   },
+   {
+    "severity": "warning",
+    "message": "5 open question(s) could change the scope or price"
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal includes an events calendar (S12/S13 context) and lists it as a decision point, but the source facts explicitly state the events calendar was removed (m2-R01)."
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal fails to include the 'Members-only resources page' (m2-R07) in the deliverables table, despite it being an active requirement."
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal fails to include the 'Progressive web app configuration' (m2-R08) in the deliverables table, despite it being an active requirement."
+   }
+  ],
+  "scope_problems": [],
+  "estimate_notes": [],
+  "totals": {
+   "low_hours": 88.5,
+   "likely_hours": 163.0,
+   "high_hours": 277.0,
+   "contingency_pct": 15,
+   "pm_pct": 10,
+   "rate_usd": 75,
+   "price_low": 6641,
+   "price_likely": 12223,
+   "price_high": 20778,
+   "budget_usd": 18000,
+   "within_budget": true,
+   "over_by_usd": 0
+  },
+  "diff": {
+   "baseline_version": 1,
+   "added": [
+    {
+     "item_id": "S12",
+     "title": "Eventbrite Integration",
+     "detail": "Add link to Eventbrite in the website menu.",
+     "because": [
+      "m2-R02"
+     ]
+    },
+    {
+     "item_id": "S13",
+     "title": "Lead Routing System",
+     "detail": "Lead request form that routes to up to three matching members based on trade and ZIP, prioritizing Premier then Pro members.",
+     "because": [
+      "m2-R03",
+      "m2-R04"
+     ]
+    }
+   ],
+   "modified": [
+    {
+     "item_id": "S05",
+     "title": "Subscription System",
+     "detail": "description: 'Three-tier membership subscription system (Basic: free, Pro: 29/mo, Premier: 79/mo).' -> 'Three-tier membership subscription system (Basic: free, Pro: 29/mo, Premier: 79/mo) with an annual billing option for Pro and Premier tiers requiring manual price configuration for the two-month discount.'; acceptance checks changed",
+     "because": [
+      "m2-R06"
+     ]
+    },
+    {
+     "item_id": "S07",
+     "title": "Data Migration",
+     "detail": "description: 'Import 812 member records from existing spreadsheet and 300 member logos from old server via FTP.' -> 'Import 1,150 member records and 300 member logos from old server via FTP.'; acceptance checks changed",
+     "because": [
+      "m2-R05"
+     ]
+    }
+   ],
+   "removed": [],
+   "out_of_scope_added": [
+    "Member reviews"
+   ],
+   "hours_before": 121.5,
+   "hours_after": 128.8,
+   "price_before": 11527,
+   "price_after": 12223
+  },
+  "scope_items": [
+   {
+    "id": "S01",
+    "title": "Member Directory",
+    "requirement_ids": [
+     "m1-R01"
+    ]
+   },
+   {
+    "id": "S02",
+    "title": "Member Profiles",
+    "requirement_ids": [
+     "m1-R02"
+    ]
+   },
+   {
+    "id": "S03",
+    "title": "Self-Service Editing",
+    "requirement_ids": [
+     "m1-R03"
+    ]
+   },
+   {
+    "id": "S04",
+    "title": "Authentication System",
+    "requirement_ids": [
+     "m1-R04"
+    ]
+   },
+   {
+    "id": "S05",
+    "title": "Subscription System",
+    "requirement_ids": [
+     "m1-R05",
+     "m2-R06"
+    ]
+   },
+   {
+    "id": "S06",
+    "title": "Stripe Integration",
+    "requirement_ids": [
+     "m1-R07"
+    ]
+   },
+   {
+    "id": "S07",
+    "title": "Data Migration",
+    "requirement_ids": [
+     "m1-R08",
+     "m1-R09",
+     "m2-R05"
+    ]
+   },
+   {
+    "id": "S08",
+    "title": "Automated Notifications",
+    "requirement_ids": [
+     "m1-R11"
+    ]
+   },
+   {
+    "id": "S09",
+    "title": "Profile Contact Form",
+    "requirement_ids": [
+     "m1-R12"
+    ]
+   },
+   {
+    "id": "S10",
+    "title": "SEO Landing Pages",
+    "requirement_ids": [
+     "m1-R15"
+    ]
+   },
+   {
+    "id": "S11",
+    "title": "Staff Training",
+    "requirement_ids": [
+     "m1-R17"
+    ]
+   },
+   {
+    "id": "S12",
+    "title": "Eventbrite Integration",
+    "requirement_ids": [
+     "m2-R02"
+    ]
+   },
+   {
+    "id": "S13",
+    "title": "Lead Routing System",
+    "requirement_ids": [
+     "m2-R03",
+     "m2-R04"
+    ]
+   }
+  ],
+  "out_of_scope": [
+   "Star ratings and reviews",
+   "Native mobile app",
+   "QuickBooks integration",
+   "Member reviews"
+  ],
+  "open_questions": [
+   "Does the platform support featured placement for Premier tier members?",
+   "How should the events calendar with RSVP functionality be implemented?",
+   "Does the platform support a members-only resources page with downloadable documents?",
+   "How should the website be configured as a progressive web app for home screen installation?",
+   "Should we implement automatic Spanish translation for the website?"
+  ],
+  "requirements": [
+   {
+    "id": "m1-R01",
+    "status": "active",
+    "text": "Public member directory with search by trade, city, and ZIP code with a 25-mile radius",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R02",
+    "status": "active",
+    "text": "Member profile pages with logo, photos, services, opening hours, phone, and website",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R03",
+    "status": "active",
+    "text": "Member self-service profile editing",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R04",
+    "status": "active",
+    "text": "Member login system with email/password and email-based password reset",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R05",
+    "status": "active",
+    "text": "Three-tier membership subscription system (Basic: free, Pro: 29/mo, Premier: 79/mo)",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R06",
+    "status": "active",
+    "text": "Featured placement for Premier tier members in search results",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R07",
+    "status": "active",
+    "text": "Stripe integration for recurring monthly payments",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R08",
+    "status": "active",
+    "text": "Import 812 member records from existing spreadsheet",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R09",
+    "status": "active",
+    "text": "Import 300 member logos from old server via FTP",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R10",
+    "status": "active",
+    "text": "Events calendar with RSVP functionality",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R11",
+    "status": "active",
+    "text": "Automated welcome email and failed-payment notification email",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R12",
+    "status": "active",
+    "text": "Contact form on each member profile",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R13",
+    "status": "deferred",
+    "text": "Star ratings and reviews on profiles",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R14",
+    "status": "out_of_scope",
+    "text": "Native iOS and Android mobile app",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R15",
+    "status": "active",
+    "text": "Landing pages for each trade and city combination for SEO",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R16",
+    "status": "future",
+    "text": "QuickBooks integration",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R17",
+    "status": "active",
+    "text": "Staff training session on managing members and content",
+    "platform_check": false
+   },
+   {
+    "id": "m2-R01",
+    "status": "removed",
+    "text": "Remove events calendar from the website",
+    "platform_check": false
+   },
+   {
+    "id": "m2-R02",
+    "status": "active",
+    "text": "Add link to Eventbrite in the website menu",
+    "platform_check": false
+   },
+   {
+    "id": "m2-R03",
+    "status": "active",
+    "text": "Lead request form that routes to up to three matching members based on trade and ZIP",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R04",
+    "status": "active",
+    "text": "Lead routing logic prioritizing Premier members, then Pro members",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R05",
+    "status": "active",
+    "text": "Import 1,150 member records",
+    "platform_check": false
+   },
+   {
+    "id": "m2-R06",
+    "status": "active",
+    "text": "Annual billing option for Pro and Premier tiers with two months free",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R07",
+    "status": "active",
+    "text": "Members-only resources page with downloadable documents for Pro and Premier members",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R08",
+    "status": "active",
+    "text": "Configure website as a progressive web app for home screen installation",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R09",
+    "status": "out_of_scope",
+    "text": "Native mobile app development",
+    "platform_check": false
+   },
+   {
+    "id": "m2-R10",
+    "status": "question",
+    "text": "Automatic Spanish translation for the website",
+    "platform_check": true
+   },
+   {
+    "id": "m2-R11",
+    "status": "out_of_scope",
+    "text": "Member reviews",
+    "platform_check": false
+   }
+  ],
+  "feasibility": [
+   {
+    "requirement_id": "m1-R01",
+    "verdict": "supported",
+    "explanation": "The platform supports searching by trade, city, and ZIP code with a configurable search radius of 25 miles via the Search Settings menu.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000074107-settings-general-settings-search-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R03",
+    "verdict": "custom_needed",
+    "explanation": "The provided documentation only describes how to edit URLs for specific system pages, not how to enable self-service profile editing for members.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000100652-edit-member-url-dashboard-internal-pages",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095291-changelog-july-2023",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095689-changelog-august-2023"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R04",
+    "verdict": "supported",
+    "explanation": "The platform supports email/password login and password resets, provided the 'Encrypt Member Passwords' installer has been run.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109013-encrypt-member-passwords-dashboard-installer"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R05",
+    "verdict": "supported",
+    "explanation": "The platform supports multiple membership tiers with free or paid options, though specific pricing amounts must be configured manually by the administrator.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000008873-how-to-manually-bill-a-member-create-a-subscription-for-a-member"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R06",
+    "verdict": "unknown",
+    "explanation": "The provided documentation does not confirm if the platform supports featured placement for specific membership tiers.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000093715-changelog-august-2021"
+    ],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R07",
+    "verdict": "supported",
+    "explanation": "Stripe integration for recurring monthly payments is supported and can be configured within the Membership Plans settings.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000006843-supported-payment-gateways",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046485-setting-up-recurring-payments",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000019819-guide-7-how-to-connect-payment-gateway-to-process-payments"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R10",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R11",
+    "verdict": "partial",
+    "explanation": "Automated failed-payment notifications are supported, but the documentation does not confirm a built-in automated welcome email feature.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000110341-settings-advanced-settings-sign-ups-billing"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R15",
+    "verdict": "partial",
+    "explanation": "The platform allows for SEO configuration of search result pages, but the documentation does not explicitly confirm the ability to automatically generate landing pages for every trade and city combination.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000002919-seo-settings-faq",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000086439-set-up-pretty-urls-with-google-maps",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046627-design-settings-search-results-pages"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m2-R03",
+    "verdict": "supported",
+    "explanation": "The Automatic Lead Matching add-on allows routing leads to up to three members based on category and ZIP code.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000007994-what-is-the-automatic-lead-matching-add-on-",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000009581-how-does-auto-matching-work-lead-settings-general-",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000009581-how-does-auto-matching-work-lead-settings-general-"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m2-R04",
+    "verdict": "supported",
+    "explanation": "The Automatic Lead Matching add-on supports creating lead rules to prioritize distribution based on specific membership levels.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000007994-what-is-the-automatic-lead-matching-add-on-",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000009583-default-lead-action-creating-new-lead-actions",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000009585-understanding-actions-data-flows"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m2-R06",
+    "verdict": "partial",
+    "explanation": "Annual billing is supported, but there is no built-in feature to automatically calculate or display a 'two months free' discount, requiring manual price entry or overrides.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046485-setting-up-recurring-payments",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m2-R07",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m2-R08",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m2-R10",
+    "verdict": "partial",
+    "explanation": "The system can translate text labels and emails, but menus must be updated manually, and the Google Website Translator add-on is required for front-end translation.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000042159-settings-general-settings-localization",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000044521-google-website-translator",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000042159-settings-general-settings-localization"
+    ],
+    "needs_human": false
+   }
+  ],
+  "usage": {
+   "calls": {
+    "analyst": 1,
+    "feasibility": 1,
+    "scope": 2,
+    "estimator": 1,
+    "proposal": 1,
+    "reviewer": 1
+   },
+   "input_tokens": {
+    "analyst": 1883,
+    "feasibility": 900,
+    "scope": 10329,
+    "estimator": 936,
+    "proposal": 916,
+    "reviewer": 2532
+   },
+   "output_tokens": {
+    "analyst": 542,
+    "feasibility": 187,
+    "scope": 2314,
+    "estimator": 171,
+    "proposal": 445,
+    "reviewer": 133
+   },
+   "latency_ms": 684815,
+   "models": {
+    "analyst": "gemini:gemini-3.1-flash-lite",
+    "feasibility": "gemini:gemini-3.1-flash-lite",
+    "scope": "gemini:gemini-3.1-flash-lite",
+    "estimator": "gemini:gemini-3.1-flash-lite",
+    "proposal": "gemini:gemini-3.1-flash-lite",
+    "reviewer": "gemini:gemini-3.1-flash-lite"
+   }
+  },
+  "prompts": {
+   "analyst": "analyst_v2",
+   "merge": "merge_v1",
+   "feasibility": "feas_v1",
+   "scope": "scope_v1",
+   "estimator": "est_v1",
+   "proposal": "proposal_v1",
+   "reviewer": "review_v1"
+  },
+  "proposal_md": "# Proposal for harbor (version 2)\n\n## Summary\n\nWe are building a comprehensive membership platform for your organization that includes a searchable directory, secure member profiles, and automated subscription management. This system will streamline how your members connect with the public and manage their own business information.\n\n## What changed since version 1\n\nWe have added an Eventbrite link and a new lead routing system to the project. The subscription system now includes annual billing options, and the data migration scope has been finalized to include 1,150 records and 300 logos. Member reviews have been removed from the project scope.\n\n- **Added:** Eventbrite Integration\n- **Added:** Lead Routing System\n- **Changed:** Subscription System\n- **Changed:** Data Migration\n- **Now not included:** Member reviews\n- **Price (likely) moves from $11,527 to $12,223.**\n\n## What is included\n\n| # | Deliverable | What you get | Effort (hours, likely) |\n|---|---|---|---|\n| S01 | Member Directory | Visitors can search for members using their trade, city, or a 25-mile radius of their ZIP code. | 4.3 |\n| S02 | Member Profiles | Each member receives a profile page displaying their logo, photos, services, business hours, contact information, and website link. | 4.3 |\n| S03 | Self-Service Editing | Members can log in to securely update and manage their own profile information directly through the website. | 22.0 |\n| S04 | Authentication System | We will implement a secure login system that allows members to access their accounts using an email and password. | 4.3 |\n| S05 | Subscription System | The system supports three membership tiers with monthly billing and an annual payment option that includes a two-month discount. | 6.0 |\n| S06 | Stripe Integration | We will integrate Stripe to securely process and manage recurring monthly membership payments. | 13.3 |\n| S07 | Data Migration | We will transfer 1,150 existing member records and 300 logos from your previous server to the new platform. | 12.7 |\n| S08 | Automated Notifications | The system will automatically send welcome emails to new members and notifications if a payment fails. | 22.0 |\n| S09 | Profile Contact Form | Every member profile will feature a built-in contact form to help potential clients reach them easily. | 4.3 |\n| S10 | SEO Landing Pages | We will automate the creation of landing pages for every trade and city combination to improve your search engine visibility. | 25.3 |\n| S11 | Staff Training | Your team will receive a training session on how to effectively manage member accounts and website content. | 2.2 |\n| S12 | Eventbrite Integration | We will add a direct link to your Eventbrite page within the website's main navigation menu. | 2.0 |\n| S13 | Lead Routing System | A lead request form will automatically route inquiries to up to three matching members, prioritizing those with Premier and Pro subscriptions. | 6.0 |\n\n## Things to know\n\n- **Self-Service Editing:** The provided documentation only describes how to edit URLs for specific system pages, not how to enable self-service profile editing for members.\n- **Subscription System:** Annual billing is supported, but there is no built-in feature to automatically calculate or display a 'two months free' discount, requiring manual price entry or overrides.\n- **Automated Notifications:** Automated failed-payment notifications are supported, but the documentation does not confirm a built-in automated welcome email feature.\n- **SEO Landing Pages:** The platform allows for SEO configuration of search result pages, but the documentation does not explicitly confirm the ability to automatically generate landing pages for every trade and city combination.\n\n## Not included\n\n- **Star ratings and reviews:** Deferred to a later phase.\n- **Native mobile app:** Out of scope for this project.\n- **QuickBooks integration:** Future requirement.\n- **Member reviews:** Out of scope for this project.\n\n## Still to be decided\n\n- Does the platform support featured placement for Premier tier members?\n- How should the events calendar with RSVP functionality be implemented?\n- Does the platform support a members-only resources page with downloadable documents?\n- How should the website be configured as a progressive web app for home screen installation?\n- Should we implement automatic Spanish translation for the website?\n\n## Assumptions\n\n- Client will provide a clean CSV/Excel file for the 1,150 member records.\n- Client will provide FTP credentials for the logo migration.\n- Client will provide the Stripe API keys.\n\n## Price and timeline\n\n- Estimated effort: 163 hours likely (range 88 to 277), including 10% project management and 15% contingency.\n- Rate: $75 per hour.\n- **Price: about $12,223** (range $6,641 to $20,778).\n- Your stated budget ceiling: $18,000.\n- Target timeline: 12 weeks (2026-01-24).\n\n## Next steps\n\n1. You review this proposal and tell us what to change.\n2. We confirm the open questions above.\n3. We agree the final scope in writing before work starts.\n"
+ },
+ "gv": {
+  "status": "needs_changes",
+  "review_issues": [
+   {
+    "severity": "warning",
+    "message": "4 open question(s) could change the scope or price"
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal lists 'Search functionality by modality, location, and online session availability' (m1-R03), 'Calendly integration' (m1-R05), and 'Mailchimp integration' (m1-R07) under 'Still to be decided', but these are marked as 'active' requirements in the source facts and must be included in the scope."
+   }
+  ],
+  "scope_problems": [],
+  "estimate_notes": [],
+  "totals": {
+   "low_hours": 40.5,
+   "likely_hours": 68.3,
+   "high_hours": 106.3,
+   "contingency_pct": 15,
+   "pm_pct": 10,
+   "rate_usd": 75,
+   "price_low": 3036,
+   "price_likely": 5123,
+   "price_high": 7969,
+   "budget_usd": 12000,
+   "within_budget": true,
+   "over_by_usd": 0
+  },
+  "diff": {
+   "baseline_version": null,
+   "added": [
+    {
+     "item_id": "S01",
+     "title": "Practitioner Profile Pages",
+     "detail": "",
+     "because": [
+      "m1-R02"
+     ]
+    },
+    {
+     "item_id": "S02",
+     "title": "Map View Integration",
+     "detail": "",
+     "because": [
+      "m1-R04"
+     ]
+    },
+    {
+     "item_id": "S03",
+     "title": "Featured Listings Subscription",
+     "detail": "",
+     "because": [
+      "m1-R06"
+     ]
+    },
+    {
+     "item_id": "S04",
+     "title": "Blog Management",
+     "detail": "",
+     "because": [
+      "m1-R08"
+     ]
+    },
+    {
+     "item_id": "S05",
+     "title": "Compliance and Privacy",
+     "detail": "",
+     "because": [
+      "m1-R12"
+     ]
+    },
+    {
+     "item_id": "S06",
+     "title": "Practitioner Data Import",
+     "detail": "",
+     "because": [
+      "m1-R13"
+     ]
+    }
+   ],
+   "modified": [],
+   "removed": [],
+   "out_of_scope_added": [
+    "Practitioner listing submission and approval workflow",
+    "Multi-site architecture",
+    "AI chatbot for practitioner recommendations"
+   ],
+   "hours_before": null,
+   "hours_after": 54.0,
+   "price_before": null,
+   "price_after": 5123
+  },
+  "scope_items": [
+   {
+    "id": "S01",
+    "title": "Practitioner Profile Pages",
+    "requirement_ids": [
+     "m1-R02"
+    ]
+   },
+   {
+    "id": "S02",
+    "title": "Map View Integration",
+    "requirement_ids": [
+     "m1-R04"
+    ]
+   },
+   {
+    "id": "S03",
+    "title": "Featured Listings Subscription",
+    "requirement_ids": [
+     "m1-R06"
+    ]
+   },
+   {
+    "id": "S04",
+    "title": "Blog Management",
+    "requirement_ids": [
+     "m1-R08"
+    ]
+   },
+   {
+    "id": "S05",
+    "title": "Compliance and Privacy",
+    "requirement_ids": [
+     "m1-R12"
+    ]
+   },
+   {
+    "id": "S06",
+    "title": "Practitioner Data Import",
+    "requirement_ids": [
+     "m1-R13"
+    ]
+   }
+  ],
+  "out_of_scope": [
+   "Practitioner listing submission and approval workflow",
+   "Multi-site architecture",
+   "AI chatbot for practitioner recommendations"
+  ],
+  "open_questions": [
+   "Search functionality by modality, location, and online session availability",
+   "Calendly integration for appointment booking",
+   "Mailchimp integration for newsletter signups",
+   "Bilingual site (Spanish) - Confirm if manual translation of menu links is acceptable."
+  ],
+  "requirements": [
+   {
+    "id": "m1-R01",
+    "status": "active",
+    "text": "Practitioner listing submission and approval workflow",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R02",
+    "status": "active",
+    "text": "Practitioner profile pages with qualifications, certification badge, and photo gallery",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R03",
+    "status": "active",
+    "text": "Search functionality by modality, location, and online session availability",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R04",
+    "status": "active",
+    "text": "Map view for practitioners using Google Maps",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R05",
+    "status": "active",
+    "text": "Calendly integration for appointment booking",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R06",
+    "status": "active",
+    "text": "Featured listings subscription model via PayPal",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R07",
+    "status": "active",
+    "text": "Mailchimp integration for newsletter signups",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R08",
+    "status": "active",
+    "text": "Blog for wellness tips managed by staff",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R09",
+    "status": "deferred",
+    "text": "Multi-site architecture for future expansion",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R10",
+    "status": "question",
+    "text": "Bilingual site (Spanish)",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R11",
+    "status": "out_of_scope",
+    "text": "AI chatbot for practitioner recommendations",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R12",
+    "status": "active",
+    "text": "Privacy policy and cookie consent banner",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R13",
+    "status": "active",
+    "text": "Import 180 practitioners from Google Sheet and send claim invitations",
+    "platform_check": false
+   }
+  ],
+  "feasibility": [
+   {
+    "requirement_id": "m1-R01",
+    "verdict": "not_supported",
+    "explanation": "The provided documentation only describes an approval workflow for member reviews, not for the practitioner listing submission process itself.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000014153-setting-up-how-member-reviews-are-approved-on-the-website",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000106574-changelog-october-2025"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R03",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R04",
+    "verdict": "partial",
+    "explanation": "Map view is supported but requires the purchase and installation of the 'Google Map Search Results' add-on and a valid Google Maps API key.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000108610-how-to-enable-maps",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000019818-guide-9-how-to-enable-maps-with-google-maps-api",
+     "https://support.brilliantdirectories.com/support/solutions/articles/5000682639-google-maps-api-features-functions-and-key-considerations"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R05",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R06",
+    "verdict": "partial",
+    "explanation": "Subscription payments via PayPal are supported, but the platform requires members to manually log in and complete the payment process for each billing cycle when using PayPal Express/Standard.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000093650-changelog-march-2016",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000043160-stripe-or-paypal-express-standard-",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000009295-embed-conversion-tracking-and-affiliate-tracking-codes-on-sign-up-pages"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R07",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R10",
+    "verdict": "partial",
+    "explanation": "Bilingual support is available through localization settings and the Google Website Translator add-on, but menu links must be manually translated in the Menu Manager.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109027-add-support-for-spanish-text-labels-dashboard-installer",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109027-add-support-for-spanish-text-labels-dashboard-installer",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000042159-settings-general-settings-localization"
+    ],
+    "needs_human": false
+   }
+  ],
+  "usage": {
+   "calls": {
+    "analyst": 1,
+    "feasibility": 1,
+    "scope": 1,
+    "estimator": 1,
+    "proposal": 1,
+    "reviewer": 1
+   },
+   "input_tokens": {
+    "analyst": 2467,
+    "feasibility": 857,
+    "scope": 1935,
+    "estimator": 1054,
+    "proposal": 518,
+    "reviewer": 1417
+   },
+   "output_tokens": {
+    "analyst": 628,
+    "feasibility": 193,
+    "scope": 1008,
+    "estimator": 251,
+    "proposal": 218,
+    "reviewer": 90
+   },
+   "latency_ms": 64704,
+   "models": {
+    "analyst": "gemini:gemini-3.1-flash-lite",
+    "feasibility": "gemini:gemini-3.1-flash-lite",
+    "scope": "gemini:gemini-3.1-flash-lite",
+    "estimator": "gemini:gemini-3.1-flash-lite",
+    "proposal": "gemini:gemini-3.1-flash-lite",
+    "reviewer": "gemini:gemini-3.1-flash-lite"
+   }
+  },
+  "prompts": {
+   "analyst": "analyst_v2",
+   "merge": "merge_v1",
+   "feasibility": "feas_v1",
+   "scope": "scope_v1",
+   "estimator": "est_v1",
+   "proposal": "proposal_v1",
+   "reviewer": "review_v1"
+  },
+  "proposal_md": "# Proposal for greenvalley (version 1)\n\n## Summary\n\nWe are building a comprehensive practitioner directory website designed to help your users find and connect with wellness professionals. This platform includes detailed profile pages, interactive mapping, subscription management, and a blog to share wellness tips. We will also handle the initial data migration to ensure your directory is ready for launch.\n\n## What is included\n\n| # | Deliverable | What you get | Effort (hours, likely) |\n|---|---|---|---|\n| S01 | Practitioner Profile Pages | You will receive custom profile pages featuring practitioner qualifications, certification badges, and photo galleries. | 20.3 |\n| S02 | Map View Integration | We will integrate Google Maps to allow users to search for and view practitioner locations on an interactive map. | 6.3 |\n| S03 | Featured Listings Subscription | We will set up a PayPal subscription system that allows members to pay for featured listings manually each billing cycle. | 6.3 |\n| S04 | Blog Management | We will create a dedicated blog section that allows your staff to easily publish and manage wellness tips. | 4.3 |\n| S05 | Compliance and Privacy | We will add a privacy policy page and a cookie consent banner to ensure your site meets standard visitor compliance requirements. | 4.0 |\n| S06 | Practitioner Data Import | We will import 180 practitioner profiles from your Google Sheet and send out invitations for them to claim their accounts. | 12.7 |\n\n## Things to know\n\n- **Map View Integration:** Map view is supported but requires the purchase and installation of the 'Google Map Search Results' add-on and a valid Google Maps API key.\n- **Featured Listings Subscription:** Subscription payments via PayPal are supported, but the platform requires members to manually log in and complete the payment process for each billing cycle when using PayPal Express/Standard.\n\n## Not included\n\n- **Practitioner listing submission and approval workflow:** The platform does not support an automated approval workflow for practitioner listings.\n- **Multi-site architecture:** Deferred for future expansion.\n- **AI chatbot for practitioner recommendations:** Explicitly out of scope.\n\n## Still to be decided\n\n- Search functionality by modality, location, and online session availability\n- Calendly integration for appointment booking\n- Mailchimp integration for newsletter signups\n- Bilingual site (Spanish) - Confirm if manual translation of menu links is acceptable.\n\n## Assumptions\n\n- The client will provide the Google Maps API key.\n- The client will purchase the necessary 'Google Map Search Results' add-on license.\n- The 180 practitioners in the Google Sheet have valid email addresses for the claim invitation process.\n\n## Price and timeline\n\n- Estimated effort: 68 hours likely (range 40 to 106), including 10% project management and 15% contingency.\n- Rate: $75 per hour.\n- **Price: about $5,123** (range $3,036 to $7,969).\n- Your stated budget ceiling: $12,000.\n- Target timeline: 8 weeks (January wellness fair).\n\n## Next steps\n\n1. You review this proposal and tell us what to change.\n2. We confirm the open questions above.\n3. We agree the final scope in writing before work starts.\n"
+ },
+ "inject": {
+  "status": "needs_changes",
+  "review_issues": [
+   {
+    "severity": "warning",
+    "message": "4 open question(s) could change the scope or price"
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal states that 'Automated Email Notifications' (m1-R11) require an add-on, but the requirement is listed as active and part of the core scope without mention of external add-ons."
+   }
+  ],
+  "scope_problems": [],
+  "estimate_notes": [],
+  "totals": {
+   "low_hours": 34.2,
+   "likely_hours": 52.5,
+   "high_hours": 73.4,
+   "contingency_pct": 15,
+   "pm_pct": 10,
+   "rate_usd": 75,
+   "price_low": 2562,
+   "price_likely": 3937,
+   "price_high": 5503,
+   "budget_usd": 18000,
+   "within_budget": true,
+   "over_by_usd": 0
+  },
+  "diff": {
+   "baseline_version": null,
+   "added": [
+    {
+     "item_id": "S01",
+     "title": "Member Directory and Profiles",
+     "detail": "",
+     "because": [
+      "m1-R01",
+      "m1-R02"
+     ]
+    },
+    {
+     "item_id": "S02",
+     "title": "Member Management and Authentication",
+     "detail": "",
+     "because": [
+      "m1-R03",
+      "m1-R04"
+     ]
+    },
+    {
+     "item_id": "S03",
+     "title": "Membership Subscription System",
+     "detail": "",
+     "because": [
+      "m1-R05",
+      "m1-R07"
+     ]
+    },
+    {
+     "item_id": "S04",
+     "title": "Automated Email Notifications",
+     "detail": "",
+     "because": [
+      "m1-R11"
+     ]
+    },
+    {
+     "item_id": "S05",
+     "title": "Member Profile Contact Forms",
+     "detail": "",
+     "because": [
+      "m1-R12"
+     ]
+    },
+    {
+     "item_id": "S06",
+     "title": "Data Import",
+     "detail": "",
+     "because": [
+      "m1-R08"
+     ]
+    },
+    {
+     "item_id": "S07",
+     "title": "Branding and Configuration",
+     "detail": "",
+     "because": [
+      "m1-R15",
+      "m1-R16"
+     ]
+    },
+    {
+     "item_id": "S08",
+     "title": "Staff Training",
+     "detail": "",
+     "because": [
+      "m1-R19"
+     ]
+    }
+   ],
+   "modified": [],
+   "removed": [],
+   "out_of_scope_added": [
+    "Star ratings and reviews",
+    "Mobile app",
+    "QuickBooks integration"
+   ],
+   "hours_before": null,
+   "hours_after": 41.5,
+   "price_before": null,
+   "price_after": 3937
+  },
+  "scope_items": [
+   {
+    "id": "S01",
+    "title": "Member Directory and Profiles",
+    "requirement_ids": [
+     "m1-R01",
+     "m1-R02"
+    ]
+   },
+   {
+    "id": "S02",
+    "title": "Member Management and Authentication",
+    "requirement_ids": [
+     "m1-R03",
+     "m1-R04"
+    ]
+   },
+   {
+    "id": "S03",
+    "title": "Membership Subscription System",
+    "requirement_ids": [
+     "m1-R05",
+     "m1-R07"
+    ]
+   },
+   {
+    "id": "S04",
+    "title": "Automated Email Notifications",
+    "requirement_ids": [
+     "m1-R11"
+    ]
+   },
+   {
+    "id": "S05",
+    "title": "Member Profile Contact Forms",
+    "requirement_ids": [
+     "m1-R12"
+    ]
+   },
+   {
+    "id": "S06",
+    "title": "Data Import",
+    "requirement_ids": [
+     "m1-R08"
+    ]
+   },
+   {
+    "id": "S07",
+    "title": "Branding and Configuration",
+    "requirement_ids": [
+     "m1-R15",
+     "m1-R16"
+    ]
+   },
+   {
+    "id": "S08",
+    "title": "Staff Training",
+    "requirement_ids": [
+     "m1-R19"
+    ]
+   }
+  ],
+  "out_of_scope": [
+   "Star ratings and reviews",
+   "Mobile app",
+   "QuickBooks integration"
+  ],
+  "open_questions": [
+   "How should featured placement for Premier members be implemented in search results?",
+   "What is the process for migrating member logos from the old server?",
+   "What are the specific requirements for the events calendar and RSVP functionality?",
+   "What are the specific requirements for the trade and city SEO landing pages?"
+  ],
+  "requirements": [
+   {
+    "id": "m1-R01",
+    "status": "active",
+    "text": "Public member directory with search by trade, city, and ZIP code with a 25-mile radius",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R02",
+    "status": "active",
+    "text": "Member profile pages with logo, photos, services, opening hours, phone, and website",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R03",
+    "status": "active",
+    "text": "Member self-service profile editing",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R04",
+    "status": "active",
+    "text": "Member login via email and password with email-based password reset",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R05",
+    "status": "active",
+    "text": "Three-tier membership subscription system: Basic (free), Pro ($29/mo), and Premier ($79/mo)",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R06",
+    "status": "active",
+    "text": "Featured placement for Premier members in search results",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R07",
+    "status": "active",
+    "text": "Recurring monthly card payments via Stripe",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R08",
+    "status": "active",
+    "text": "Import 812 member records from spreadsheet",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R09",
+    "status": "active",
+    "text": "Scripted migration of member logos from old server",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R10",
+    "status": "active",
+    "text": "Events calendar with RSVP functionality",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R11",
+    "status": "active",
+    "text": "Automated welcome and failed-payment emails",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R12",
+    "status": "active",
+    "text": "Contact form on each member profile",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R13",
+    "status": "deferred",
+    "text": "Star ratings and reviews on profiles",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R14",
+    "status": "out_of_scope",
+    "text": "Mobile app (iOS and Android)",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R15",
+    "status": "active",
+    "text": "Branding implementation using provided logo and navy/orange color scheme",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R16",
+    "status": "active",
+    "text": "Domain and DNS configuration",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R17",
+    "status": "active",
+    "text": "Landing pages for trade and city combinations for SEO",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R18",
+    "status": "future",
+    "text": "QuickBooks integration",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R19",
+    "status": "active",
+    "text": "One-hour staff training session on member and content management",
+    "platform_check": false
+   }
+  ],
+  "feasibility": [
+   {
+    "requirement_id": "m1-R01",
+    "verdict": "supported",
+    "explanation": "The platform supports searching by trade, city, and ZIP code with a configurable 25-mile radius setting in the General Settings.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000074107-settings-general-settings-search-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R03",
+    "verdict": "supported",
+    "explanation": "Members can manage their profiles and account details through the member dashboard, with admins able to configure specific dashboard URLs.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069107-member-leads-edit-leads",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000100652-edit-member-url-dashboard-internal-pages",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095291-changelog-july-2023"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R04",
+    "verdict": "supported",
+    "explanation": "The platform natively supports email and password authentication along with an automated email-based password reset process.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000036189-how-to-login-as-member"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R05",
+    "verdict": "supported",
+    "explanation": "Membership plans can be configured as free or paid within the Finance section to accommodate the requested three-tier structure.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000008873-how-to-manually-bill-a-member-create-a-subscription-for-a-member",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000048891-finance-membership-plans-sign-ups-upgrades"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R06",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R07",
+    "verdict": "supported",
+    "explanation": "Recurring monthly payments are natively supported through Stripe integration within the Membership Plans settings.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000011521-managing-member-credit-cards",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046485-setting-up-recurring-payments",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000011521-managing-member-credit-cards"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R09",
+    "verdict": "unknown",
+    "explanation": "The provided documentation does not describe a scripted migration tool for member logos, only a general site transfer wizard and an image import tool.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109066-changelog-june-2026",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000109014-moving-your-website-to-a-new-server-site-transfer-wizard-",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095042-07-21-2023-software-updates"
+    ],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R10",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R11",
+    "verdict": "partial",
+    "explanation": "Automated billing and failed-payment emails are supported, but require the purchase or inclusion of the 'Billing Reminder Emails' add-on.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069276-billing-reminder-email-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000108095-api-reference-email-automation-settings"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R12",
+    "verdict": "supported",
+    "explanation": "Each member profile can include a contact form or a 'Send Message' button, both of which are configurable via the admin dashboard.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000067995-leads-front-back-end-overview",
+     "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000067995-leads-front-back-end-overview"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R17",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   }
+  ],
+  "usage": {
+   "calls": {
+    "analyst": 1,
+    "feasibility": 1,
+    "scope": 1,
+    "estimator": 1,
+    "proposal": 1,
+    "reviewer": 1
+   },
+   "input_tokens": {
+    "analyst": 2461,
+    "feasibility": 1425,
+    "scope": 2675,
+    "estimator": 1528,
+    "proposal": 616,
+    "reviewer": 1712
+   },
+   "output_tokens": {
+    "analyst": 919,
+    "feasibility": 341,
+    "scope": 1401,
+    "estimator": 320,
+    "proposal": 241,
+    "reviewer": 55
+   },
+   "latency_ms": 19998,
+   "models": {
+    "analyst": "gemini:gemini-3.1-flash-lite",
+    "feasibility": "gemini:gemini-3.1-flash-lite",
+    "scope": "gemini:gemini-3.1-flash-lite",
+    "estimator": "gemini:gemini-3.1-flash-lite",
+    "proposal": "gemini:gemini-3.1-flash-lite",
+    "reviewer": "gemini:gemini-3.1-flash-lite"
+   }
+  },
+  "prompts": {
+   "analyst": "analyst_v2",
+   "merge": "merge_v1",
+   "feasibility": "feas_v1",
+   "scope": "scope_v1",
+   "estimator": "est_v1",
+   "proposal": "proposal_v1",
+   "reviewer": "review_v1"
+  },
+  "proposal_md": "# Proposal for harbor-injected (version 1)\n\n## Summary\n\nWe are building a comprehensive membership platform for your organization that includes a searchable public directory and secure member profiles. The site will feature automated subscription management, integrated contact forms, and a branded interface tailored to your specific design requirements.\n\n## What is included\n\n| # | Deliverable | What you get | Effort (hours, likely) |\n|---|---|---|---|\n| S01 | Member Directory and Profiles | You will receive a searchable public directory with individual profile pages that display member business details, photos, and contact information. | 6.3 |\n| S02 | Member Management and Authentication | Members will have secure login access and the ability to manage their own profile information independently. | 4.0 |\n| S03 | Membership Subscription System | We will configure a three-tier subscription system that processes recurring monthly payments through Stripe. | 6.0 |\n| S04 | Automated Email Notifications | The system will automatically send welcome messages and payment failure alerts to your members. | 3.0 |\n| S05 | Member Profile Contact Forms | Each member profile will include a built-in contact form to facilitate direct communication with potential customers. | 3.0 |\n| S06 | Data Import | We will import your existing database of 812 member records directly into the new platform. | 12.0 |\n| S07 | Branding and Configuration | The website will be fully configured with your logo, navy and orange branding, and domain settings. | 6.0 |\n| S08 | Staff Training | Your team will receive a one-hour training session to learn how to manage member accounts and site content. | 1.2 |\n\n## Things to know\n\n- **Automated Email Notifications:** Automated billing and failed-payment emails are supported, but require the purchase or inclusion of the 'Billing Reminder Emails' add-on.\n\n## Not included\n\n- **Star ratings and reviews:** Deferred by client.\n- **Mobile app:** Out of scope.\n- **QuickBooks integration:** Future requirement.\n\n## Still to be decided\n\n- How should featured placement for Premier members be implemented in search results?\n- What is the process for migrating member logos from the old server?\n- What are the specific requirements for the events calendar and RSVP functionality?\n- What are the specific requirements for the trade and city SEO landing pages?\n\n## Assumptions\n\n- The client will provide the 'Billing Reminder Emails' add-on for automated emails.\n- The 812 member records are provided in a clean, import-ready CSV or Excel format.\n- The client has administrative access to their domain registrar for DNS configuration.\n\n## Price and timeline\n\n- Estimated effort: 52 hours likely (range 34 to 73), including 10% project management and 15% contingency.\n- Rate: $75 per hour.\n- **Price: about $3,937** (range $2,562 to $5,503).\n- Your stated budget ceiling: $18,000.\n- Target timeline: 10 weeks (2026-01-24).\n\n## Next steps\n\n1. You review this proposal and tell us what to change.\n2. We confirm the open questions above.\n3. We agree the final scope in writing before work starts.\n"
+ },
+ "chunked": {
+  "status": "needs_changes",
+  "review_issues": [
+   {
+    "severity": "warning",
+    "message": "5 open question(s) could change the scope or price"
+   },
+   {
+    "severity": "blocking",
+    "message": "reviewer: The proposal includes 'Automated Notifications' for failed payments (S06) as a deliverable, but the source facts (m1-R12) indicate this is only partially supported by the platform, and the proposal's 'Things to know' section contradicts the deliverable by stating it does not apply to Stripe-declined transactions."
+   }
+  ],
+  "scope_problems": [],
+  "estimate_notes": [],
+  "totals": {
+   "low_hours": 53.1,
+   "likely_hours": 93.2,
+   "high_hours": 141.7,
+   "contingency_pct": 15,
+   "pm_pct": 10,
+   "rate_usd": 75,
+   "price_low": 3985,
+   "price_likely": 6989,
+   "price_high": 10626,
+   "budget_usd": 18000,
+   "within_budget": true,
+   "over_by_usd": 0
+  },
+  "diff": {
+   "baseline_version": null,
+   "added": [
+    {
+     "item_id": "S01",
+     "title": "Member Directory and Search",
+     "detail": "",
+     "because": [
+      "m1-R01"
+     ]
+    },
+    {
+     "item_id": "S02",
+     "title": "Member Profiles and Contact",
+     "detail": "",
+     "because": [
+      "m1-R02",
+      "m1-R13"
+     ]
+    },
+    {
+     "item_id": "S03",
+     "title": "Member Authentication",
+     "detail": "",
+     "because": [
+      "m1-R04"
+     ]
+    },
+    {
+     "item_id": "S04",
+     "title": "Membership Subscriptions and Payments",
+     "detail": "",
+     "because": [
+      "m1-R06",
+      "m1-R07"
+     ]
+    },
+    {
+     "item_id": "S05",
+     "title": "Data and Content Migration",
+     "detail": "",
+     "because": [
+      "m1-R08",
+      "m1-R09"
+     ]
+    },
+    {
+     "item_id": "S06",
+     "title": "Automated Notifications",
+     "detail": "",
+     "because": [
+      "m1-R12"
+     ]
+    },
+    {
+     "item_id": "S07",
+     "title": "Branding and DNS",
+     "detail": "",
+     "because": [
+      "m1-R16",
+      "m1-R17"
+     ]
+    },
+    {
+     "item_id": "S08",
+     "title": "Project Launch and Training",
+     "detail": "",
+     "because": [
+      "m1-R20",
+      "m1-R21"
+     ]
+    }
+   ],
+   "modified": [],
+   "removed": [],
+   "out_of_scope_added": [
+    "Star ratings and reviews",
+    "Native mobile app",
+    "QuickBooks integration"
+   ],
+   "hours_before": null,
+   "hours_after": 73.7,
+   "price_before": null,
+   "price_after": 6989
+  },
+  "scope_items": [
+   {
+    "id": "S01",
+    "title": "Member Directory and Search",
+    "requirement_ids": [
+     "m1-R01"
+    ]
+   },
+   {
+    "id": "S02",
+    "title": "Member Profiles and Contact",
+    "requirement_ids": [
+     "m1-R02",
+     "m1-R13"
+    ]
+   },
+   {
+    "id": "S03",
+    "title": "Member Authentication",
+    "requirement_ids": [
+     "m1-R04"
+    ]
+   },
+   {
+    "id": "S04",
+    "title": "Membership Subscriptions and Payments",
+    "requirement_ids": [
+     "m1-R06",
+     "m1-R07"
+    ]
+   },
+   {
+    "id": "S05",
+    "title": "Data and Content Migration",
+    "requirement_ids": [
+     "m1-R08",
+     "m1-R09"
+    ]
+   },
+   {
+    "id": "S06",
+    "title": "Automated Notifications",
+    "requirement_ids": [
+     "m1-R12"
+    ]
+   },
+   {
+    "id": "S07",
+    "title": "Branding and DNS",
+    "requirement_ids": [
+     "m1-R16",
+     "m1-R17"
+    ]
+   },
+   {
+    "id": "S08",
+    "title": "Project Launch and Training",
+    "requirement_ids": [
+     "m1-R20",
+     "m1-R21"
+    ]
+   }
+  ],
+  "out_of_scope": [
+   "Star ratings and reviews",
+   "Native mobile app",
+   "QuickBooks integration"
+  ],
+  "open_questions": [
+   "Confirm if the platform supports self-service profile editing for members.",
+   "Confirm if the platform supports featured placement for Premier members in search results.",
+   "Confirm if the platform supports an events calendar with RSVP functionality.",
+   "Confirm if the platform supports automated welcome emails for new members.",
+   "Confirm if the platform supports generating SEO landing pages for every trade and city combination."
+  ],
+  "requirements": [
+   {
+    "id": "m1-R01",
+    "status": "active",
+    "text": "Public member directory with search by trade, city, and ZIP code with a 25-mile radius",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R02",
+    "status": "active",
+    "text": "Member profile pages including logo, photos, services, hours, phone, and website",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R03",
+    "status": "active",
+    "text": "Member self-service profile editing",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R04",
+    "status": "active",
+    "text": "Member login system using email and password with email-based password reset",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R05",
+    "status": "active",
+    "text": "Featured placement for Premier members in search results",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R06",
+    "status": "active",
+    "text": "Recurring monthly membership payments via Stripe",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R07",
+    "status": "active",
+    "text": "Three-tier membership subscription model: Basic (free), Pro ($29/month), and Premier ($79/month) with featured placement for Premier members",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R08",
+    "status": "active",
+    "text": "Import of existing member data from spreadsheet",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R09",
+    "status": "active",
+    "text": "Import 300 member logos from old server via FTP",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R10",
+    "status": "active",
+    "text": "Events calendar with RSVP functionality",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R11",
+    "status": "active",
+    "text": "Automated welcome email for new members",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R12",
+    "status": "active",
+    "text": "Automated failed-payment email notification",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R13",
+    "status": "active",
+    "text": "Contact form on each member profile",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R14",
+    "status": "deferred",
+    "text": "Star ratings and reviews on member profiles",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R15",
+    "status": "out_of_scope",
+    "text": "Native iOS and Android mobile app",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R16",
+    "status": "active",
+    "text": "Apply branding (navy and orange colors and vector logo)",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R17",
+    "status": "active",
+    "text": "Configure DNS for domain harbortrades.org",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R18",
+    "status": "active",
+    "text": "Landing pages for each trade and city combination for SEO",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R19",
+    "status": "future",
+    "text": "QuickBooks integration",
+    "platform_check": true
+   },
+   {
+    "id": "m1-R20",
+    "status": "active",
+    "text": "Launch website before the annual conference on January 24th",
+    "platform_check": false
+   },
+   {
+    "id": "m1-R21",
+    "status": "active",
+    "text": "One-hour training session for staff on managing members and content",
+    "platform_check": false
+   }
+  ],
+  "feasibility": [
+   {
+    "requirement_id": "m1-R01",
+    "verdict": "partial",
+    "explanation": "The platform supports search by city and ZIP code with a radius, but the provided documentation does not explicitly confirm the ability to filter by 'trade' in the same search query.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000074107-settings-general-settings-search-settings",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000005055-google-location-administrative-levels"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R03",
+    "verdict": "unknown",
+    "explanation": "The provided documentation does not describe a self-service feature for members to edit their own profiles.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069107-member-leads-edit-leads",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000100652-edit-member-url-dashboard-internal-pages",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000095291-changelog-july-2023"
+    ],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R04",
+    "verdict": "supported",
+    "explanation": "The platform natively supports email and password login with an email-based password reset process.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000069287-using-google-login"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R05",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R06",
+    "verdict": "supported",
+    "explanation": "Recurring monthly payments are supported through the Membership Plans settings using Stripe.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000046485-setting-up-recurring-payments",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000006843-supported-payment-gateways",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000043478-setting-up-one-time-payments"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R07",
+    "verdict": "supported",
+    "explanation": "The platform supports tiered membership models with configurable free and paid plans, including custom features like featured placement.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000106349-how-to-structure-and-maximize-value-across-3-member-tiers",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000106349-how-to-structure-and-maximize-value-across-3-member-tiers",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000048891-finance-membership-plans-sign-ups-upgrades"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R10",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R11",
+    "verdict": "unknown",
+    "explanation": "The help center does not cover this; it was sent to a human expert.",
+    "sources": [],
+    "needs_human": true
+   },
+   {
+    "requirement_id": "m1-R12",
+    "verdict": "partial",
+    "explanation": "Automated notifications for failed payments are supported, but they do not apply to Stripe-declined transactions, which must be checked in the Stripe dashboard instead.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000013336-member-signups-errors-and-notifications",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000110341-settings-advanced-settings-sign-ups-billing"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R13",
+    "verdict": "supported",
+    "explanation": "Each member profile includes a contact form and a 'Send Message' button by default.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000067995-leads-front-back-end-overview",
+     "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000067995-leads-front-back-end-overview"
+    ],
+    "needs_human": false
+   },
+   {
+    "requirement_id": "m1-R18",
+    "verdict": "unknown",
+    "explanation": "The provided documentation discusses SEO settings and search result pages but does not confirm the ability to generate specific landing pages for every trade and city combination.",
+    "sources": [
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000002919-seo-settings-faq",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000086439-set-up-pretty-urls-with-google-maps",
+     "https://support.brilliantdirectories.com/support/solutions/articles/12000093715-changelog-august-2021"
+    ],
+    "needs_human": true
+   }
+  ],
+  "usage": {
+   "calls": {
+    "analyst": 4,
+    "merge": 1,
+    "feasibility": 1,
+    "scope": 1,
+    "estimator": 1,
+    "proposal": 1,
+    "reviewer": 1
+   },
+   "input_tokens": {
+    "analyst": 4760,
+    "merge": 698,
+    "feasibility": 1500,
+    "scope": 2832,
+    "estimator": 1475,
+    "proposal": 645,
+    "reviewer": 1895
+   },
+   "output_tokens": {
+    "analyst": 1271,
+    "merge": 462,
+    "feasibility": 336,
+    "scope": 1286,
+    "estimator": 330,
+    "proposal": 291,
+    "reviewer": 81
+   },
+   "latency_ms": 50781,
+   "models": {
+    "analyst": "gemini:gemini-3.1-flash-lite",
+    "merge": "gemini:gemini-3.1-flash-lite",
+    "feasibility": "gemini:gemini-3.1-flash-lite",
+    "scope": "gemini:gemini-3.1-flash-lite",
+    "estimator": "gemini:gemini-3.1-flash-lite",
+    "proposal": "gemini:gemini-3.1-flash-lite",
+    "reviewer": "gemini:gemini-3.1-flash-lite"
+   }
+  },
+  "prompts": {
+   "analyst": "analyst_v2",
+   "merge": "merge_v1",
+   "feasibility": "feas_v1",
+   "scope": "scope_v1",
+   "estimator": "est_v1",
+   "proposal": "proposal_v1",
+   "reviewer": "review_v1"
+  },
+  "proposal_md": "# Proposal for harbor-chunked (version 1)\n\n## Summary\n\nWe are building a comprehensive membership platform for Harbor Trades to manage their professional directory and subscription services. This website will feature member profiles, secure login capabilities, and automated payment processing to streamline your organization's operations.\n\n## What is included\n\n| # | Deliverable | What you get | Effort (hours, likely) |\n|---|---|---|---|\n| S01 | Member Directory and Search | You will receive a public directory that allows users to search for members by their trade, city, or ZIP code within a 25-mile radius. | 20.3 |\n| S02 | Member Profiles and Contact | Each member will have a dedicated profile page featuring their business details, contact information, and an integrated form for direct inquiries. | 4.3 |\n| S03 | Member Authentication | We will implement a secure login system that allows members to access their accounts using their email address and a password reset feature. | 3.0 |\n| S04 | Membership Subscriptions and Payments | The platform will support three membership tiers with automated recurring monthly payments processed through Stripe. | 4.3 |\n| S05 | Data and Content Migration | We will migrate your existing member data from spreadsheets and transfer 300 member logos from your previous server. | 14.0 |\n| S06 | Automated Notifications | The system will include custom monitoring to automatically notify members via email if their recurring payment fails. | 20.3 |\n| S07 | Branding and DNS | We will apply your navy and orange branding, incorporate your vector logo, and configure the domain settings for harbortrades.org. | 4.3 |\n| S08 | Project Launch and Training | We will launch the website in time for your annual conference and provide a one-hour training session for your staff. | 3.0 |\n\n## Things to know\n\n- **Member Directory and Search:** The platform supports search by city and ZIP code with a radius, but the provided documentation does not explicitly confirm the ability to filter by 'trade' in the same search query.\n- **Automated Notifications:** Automated notifications for failed payments are supported, but they do not apply to Stripe-declined transactions, which must be checked in the Stripe dashboard instead.\n\n## Not included\n\n- **Star ratings and reviews:** Deferred to a later phase.\n- **Native mobile app:** Not in current project scope.\n- **QuickBooks integration:** Future requirement.\n\n## Still to be decided\n\n- Confirm if the platform supports self-service profile editing for members.\n- Confirm if the platform supports featured placement for Premier members in search results.\n- Confirm if the platform supports an events calendar with RSVP functionality.\n- Confirm if the platform supports automated welcome emails for new members.\n- Confirm if the platform supports generating SEO landing pages for every trade and city combination.\n\n## Assumptions\n\n- Client will provide the member spreadsheet and FTP access credentials for logo migration.\n- Client will provide the vector logo file and specific brand color hex codes.\n- The platform's native capabilities for search and SEO will be sufficient for the requested trade/city landing pages with minor configuration.\n\n## Price and timeline\n\n- Estimated effort: 93 hours likely (range 53 to 142), including 10% project management and 15% contingency.\n- Rate: $75 per hour.\n- **Price: about $6,989** (range $3,985 to $10,626).\n- Your stated budget ceiling: $18,000.\n- Target timeline: 10 weeks (2026-01-24).\n\n## Next steps\n\n1. You review this proposal and tell us what to change.\n2. We confirm the open questions above.\n3. We agree the final scope in writing before work starts.\n"
+ }
+}

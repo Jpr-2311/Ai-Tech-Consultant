@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+data/*.sqlite3
+evals/results/last_run.txt

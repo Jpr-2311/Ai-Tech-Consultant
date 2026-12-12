@@ -1,0 +1,55 @@
+{
+ "model": "gemini:gemini-3.1-flash-lite",
+ "label": "gemini",
+ "cases": 79,
+ "passed": 72,
+ "passRate": 0.911,
+ "byCategory": {
+  "extraction": {
+   "cases": 45,
+   "passed": 42
+  },
+  "constraints": {
+   "cases": 5,
+   "passed": 5
+  },
+  "scope": {
+   "cases": 7,
+   "passed": 5
+  },
+  "estimate": {
+   "cases": 5,
+   "passed": 5
+  },
+  "proposal": {
+   "cases": 3,
+   "passed": 3
+  },
+  "feasibility": {
+   "cases": 3,
+   "passed": 3
+  },
+  "diff": {
+   "cases": 6,
+   "passed": 4
+  },
+  "approval": {
+   "cases": 1,
+   "passed": 1
+  },
+  "robustness": {
+   "cases": 2,
+   "passed": 2
+  },
+  "long_transcript": {
+   "cases": 2,
+   "passed": 2
+  }
+ },
+ "pipelineRuns": 5,
+ "runsCrashed": 0,
+ "runLatencyMsMedian": 114295,
+ "runLatencyMsMax": 157156,
+ "costTotalUsd": 0.0417,
+ "costPerRunUsd": 0.0083
+}

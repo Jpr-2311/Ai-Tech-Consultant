@@ -1,0 +1,50 @@
+Meeting: Harbor Trades Association (HTA) - project kickoff
+Date: 2026-11-03
+Attendees: Sam Rivera (Consultant, Delta Web Studio), Maya Okafor (Executive Director, HTA), Tom Beck (Treasurer, HTA)
+
+[00:00:12] Sam Rivera: Thanks both for making time. Goal today is to understand what HTA wants from the new members' website so I can come back with a scope and an estimate. Maya, start wherever you like.
+[00:00:30] Maya Okafor: So, we are a trade association for local plumbers, electricians, roofers, that kind of thing. We have about 500 member businesses and right now they live in a spreadsheet and a very old website nobody can edit.
+[00:00:58] Tom Beck: It's closer to 800 members actually. 500 was the number two years ago. I have the current list, 812 rows as of last week.
+[00:01:10] Maya Okafor: Right, 800. Sorry. Anyway, the main thing is a public directory. A homeowner should be able to find a plumber near them.
+[00:01:30] Sam Rivera: When you say near them, do you mean search by city, or by distance from a ZIP code?
+[00:01:42] Maya Okafor: Both would be great. Search by trade, by city, and by ZIP with a radius, like within 25 miles.
+[00:02:05] Sam Rivera: Okay. And each member gets their own profile page?
+[00:02:12] Maya Okafor: Yes. Logo, photos of their work, list of services, opening hours, phone, website. And they should be able to edit it themselves. I do not want to be the person typing in changes.
+[00:02:40] Sam Rivera: Understood, member self-service profile editing. Do members log in with email and password?
+[00:02:50] Maya Okafor: Email and password is fine. Password reset by email, obviously.
+[00:03:20] Tom Beck: Now the money part. Today membership is a flat 300 dollars a year invoiced by hand. We want three tiers on the new site. Basic is free, Pro is 29 a month, Premier is 79 a month. Premier gets featured placement at the top of search results.
+[00:03:55] Sam Rivera: And members would pay online, recurring?
+[00:04:02] Tom Beck: Yes, recurring card payments. We already have a Stripe account, so please use Stripe.
+[00:04:20] Sam Rivera: Good, noted. Stripe, monthly recurring, three tiers, featured placement for Premier. Do you need annual billing as well?
+[00:04:35] Tom Beck: Not right now. Monthly only.
+[00:05:10] Maya Okafor: Next, the move from the spreadsheet. Can you import all the members for us? And pull the logos off the old site, there are maybe 300 of them.
+[00:05:35] Sam Rivera: Importing the spreadsheet is doable. Logos from the old site I would do as a one-off script, I will check how they are stored. Are the logos clean files or buried in pages?
+[00:05:55] Maya Okafor: No idea honestly. Tom might know.
+[00:06:05] Tom Beck: They are in a folder on the old server. I can get you FTP access.
+[00:06:30] Maya Okafor: We also hold a members meetup every month. We want an events calendar on the site with RSVP, so people can sign up for the next meetup.
+[00:07:00] Sam Rivera: Events with RSVP and a list of attendees for you. Okay.
+[00:07:20] Maya Okafor: Emails too. When someone joins they should get a welcome email, and before their renewal there should be a reminder.
+[00:07:45] Tom Beck: Payments are monthly, so the reminder is more like a failed payment notice. Let's say welcome email and a failed-payment email.
+[00:08:10] Maya Okafor: Yes, that. I stand corrected.
+[00:08:40] Sam Rivera: What about homeowners contacting members? A contact form on each profile that emails the member?
+[00:08:55] Maya Okafor: Yes, a simple contact form on each profile. Nothing fancy at the start.
+[00:09:30] Maya Okafor: What about reviews? Star ratings on profiles would be amazing for homeowners.
+[00:09:45] Tom Beck: I worry about moderation. If a roofer gets a one star review someone has to deal with the angry phone call, and it will be me.
+[00:10:05] Maya Okafor: Fair. Let's not do reviews for launch. Maybe later, once we know how to handle it.
+[00:10:25] Sam Rivera: Noted, reviews are out for launch and parked for a possible later phase.
+[00:11:00] Maya Okafor: Oh, and could we have a mobile app? Members keep asking whether there is an app.
+[00:11:20] Sam Rivera: A native iOS and Android app is a separate project with its own budget. I would not include it here. The website will work well on phones, though.
+[00:11:40] Maya Okafor: That is fine, just checking. Not in this project then.
+[00:12:10] Sam Rivera: Branding. Do you have a logo and colours?
+[00:12:20] Maya Okafor: Navy and orange, logo is a vector file, I will send it. The domain is harbortrades.org and Tom controls the DNS.
+[00:12:40] Tom Beck: I can point it wherever you tell me.
+[00:13:05] Sam Rivera: Search visibility matters for a directory. I would add landing pages for each trade and city combination, with proper page titles, so plumbers in a given city can rank.
+[00:13:30] Maya Okafor: Yes please, that is the whole point.
+[00:14:00] Tom Beck: One more thing for the future, we might connect this to QuickBooks someday. Don't build anything, I just want to know it is possible.
+[00:14:20] Sam Rivera: Understood, nothing to build now, I will note it as a possible later integration.
+[00:14:50] Sam Rivera: Timeline and budget. Is there a hard date?
+[00:15:00] Maya Okafor: Our annual conference is on January 24th. We would love to launch before it. That is about ten weeks away.
+[00:15:20] Tom Beck: And budget, we have roughly 18 thousand dollars set aside. I'd prefer not to go over.
+[00:15:45] Sam Rivera: Thanks. Last: I will run a training session for your staff on managing members and content, about an hour, before launch.
+[00:16:00] Maya Okafor: Great, one hour is plenty.
+[00:16:20] Sam Rivera: I will send a scope and estimate in a few days. Thank you both.

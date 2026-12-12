@@ -1,0 +1,35 @@
+Meeting: Harbor Trades Association (HTA) - scope review follow-up
+Date: 2026-11-17
+Attendees: Sam Rivera (Consultant, Delta Web Studio), Maya Okafor (Executive Director, HTA), Tom Beck (Treasurer, HTA), Lena Park (Board Chair, HTA)
+
+[00:00:10] Sam Rivera: Thanks for joining, Lena, nice to meet you. I sent the scope last week. Let's go through what has changed on your side.
+[00:00:30] Maya Okafor: A lot has changed, to be honest. The board met on Thursday. Lena can explain.
+[00:00:42] Lena Park: Two big things. First, we have decided to run the monthly meetups through Eventbrite. The board does not want to manage RSVPs on our own site. So please take the events calendar out entirely.
+[00:01:05] Sam Rivera: So no events calendar and no RSVP on the new site at all?
+[00:01:12] Lena Park: Correct. Maybe a link to Eventbrite in the menu, that is all.
+[00:01:30] Sam Rivera: A menu link is trivial, I will include that.
+[00:01:50] Lena Park: Second, the board wants this site to bring members value beyond a listing. We want homeowners to be able to submit a quote request, and the request goes to up to three matching members in their area.
+[00:02:20] Sam Rivera: So a lead request form, not just a contact form on a profile. The system picks matching members by trade and ZIP?
+[00:02:35] Lena Park: Yes. And Premier members should be offered the lead first, then Pro. Basic members get no leads.
+[00:03:00] Sam Rivera: That is a meaningful addition. Rules for who gets the lead, notification emails to the members, and a record of every lead. Does the member have to accept it?
+[00:03:20] Maya Okafor: Just email them the lead and log it. Nothing more for now.
+[00:03:40] Tom Beck: The member list grew, by the way. After the renewal drive we have 1,150 members to import, not 812. I will send the new spreadsheet.
+[00:04:05] Sam Rivera: Noted, 1,150 rows. The logos from the old server stay in scope, same as before.
+[00:04:30] Tom Beck: Billing. Several members asked to pay yearly. We want annual billing as an option on Pro and Premier, with two months free. So Pro annual is 290 instead of 348, Premier annual is 790.
+[00:05:00] Sam Rivera: In Stripe that is two extra plans. So tiers stay free, Pro, Premier, with monthly and annual choices on the paid ones.
+[00:05:15] Tom Beck: Exactly. Still Stripe.
+[00:05:40] Maya Okafor: We also want a members-only resources page. Downloadable documents like permit guides and template contracts that only logged-in members can see.
+[00:06:05] Sam Rivera: Gated file downloads for logged in members. Should the Basic tier see them or only paid tiers?
+[00:06:15] Maya Okafor: Pro and Premier only.
+[00:06:40] Maya Okafor: The mobile app. Members asked again. Can we put the app back into this project?
+[00:06:55] Sam Rivera: It is still a separate project. Native apps would roughly double the effort. The alternative I can offer is making sure the site installs to the home screen on phones, as a basic web app.
+[00:07:20] Maya Okafor: Home screen install is enough for now. No native app.
+[00:07:45] Lena Park: One more request. Many of our members' customers speak Spanish. Could the site automatically translate into Spanish?
+[00:08:05] Sam Rivera: I do not want to promise that. I will check what the platform supports and come back. Treat it as a question for now, not a requirement.
+[00:08:30] Maya Okafor: Fine. Reviews, by the way, are still off the table.
+[00:08:50] Sam Rivera: Agreed, still out.
+[00:09:15] Lena Park: Timeline. With these changes the January 24th date is not realistic, is it?
+[00:09:30] Sam Rivera: Not with lead routing and resources added. I would plan about twelve weeks instead of ten, so launching around early February.
+[00:09:50] Lena Park: That is acceptable, the conference is not tied to the website. Moving the target to twelve weeks.
+[00:10:15] Tom Beck: Budget stays at 18 thousand, as the ceiling. If the new scope is above that, tell us and we will decide what to cut.
+[00:10:35] Sam Rivera: Understood. I will send a revised scope showing exactly what changed compared with the first one.

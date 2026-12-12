@@ -1,0 +1,51 @@
+Meeting: Green Valley Wellness Directory - discovery call
+Date: 2026-11-10
+Attendees: Sam Rivera (Consultant, Delta Web Studio), Dana Whitfield (Founder, Green Valley Wellness), Priya Nair (Operations, Green Valley Wellness)
+
+[00:00:08] Dana Whitfield: Hi Sam! Sorry, I'm eating lunch, it's been that kind of day. Priya is with me, she runs operations.
+[00:00:20] Sam Rivera: No problem at all. Tell me about the idea.
+[00:00:35] Dana Whitfield: Okay so, wellness is huge here, yoga, acupuncture, massage, physiotherapy, nutrition coaching. There is no good place to find a practitioner. I want a directory, like a Yelp for wellness, but curated.
+[00:01:10] Priya Nair: Curated is the keyword. Not anyone can list. Every new practitioner should be approved by us before they appear.
+[00:01:25] Sam Rivera: So practitioners submit a listing and a staff member approves it before it goes live?
+[00:01:35] Priya Nair: Yes. An approval queue in the admin, with approve and reject, and the practitioner gets an email either way.
+[00:02:00] Dana Whitfield: And practitioners can add their qualifications, which I want shown on the profile, a certification badge, and a photo gallery.
+[00:02:30] Sam Rivera: Fine. Search? By modality, by location, anything else?
+[00:02:45] Dana Whitfield: Modality, location, and also by whether they offer online sessions. And a map. Everyone loves a map.
+[00:03:10] Priya Nair: A map with pins from Google Maps, yes. We have a Google account for it.
+[00:03:40] Dana Whitfield: Oh, and booking. I want people to book appointments straight from the profile, pick a time, done.
+[00:04:05] Sam Rivera: Online appointment booking is a big feature. Do practitioners connect their own calendars, or is there a built-in availability system?
+[00:04:25] Dana Whitfield: Honestly I don't know. Whatever is easiest. Maybe they just use Calendly, they all have Calendly.
+[00:04:45] Priya Nair: Let's say a Calendly link on the profile for now, with a Book Now button. Real booking inside the site would be phase two.
+[00:05:05] Dana Whitfield: Yes, that, fine. But it should look like booking is part of our site.
+[00:05:30] Sam Rivera: Revenue model?
+[00:05:40] Dana Whitfield: Free to list, but featured listings cost money. Practitioners pay 40 dollars a month to be featured, shown at the top and on the home page. We take payment through PayPal because that is what our practitioners use.
+[00:06:20] Priya Nair: PayPal, not Stripe. Dana, we agreed, PayPal.
+[00:06:30] Dana Whitfield: PayPal. Yes. Sorry, I keep mixing them up.
+[00:07:00] Dana Whitfield: Also, newsletter. We have 3,000 people on Mailchimp. Anyone who signs up on the site should land in Mailchimp automatically.
+[00:07:30] Sam Rivera: A Mailchimp sync on signup, so a connection between the site and Mailchimp. Do you also want practitioners added to a list?
+[00:07:45] Priya Nair: Just site visitors who tick the newsletter box. Not practitioners.
+[00:08:20] Dana Whitfield: A blog! We need a blog, wellness tips, articles written by the practitioners.
+[00:08:40] Sam Rivera: Can practitioners write posts themselves, or do your staff publish them?
+[00:08:55] Dana Whitfield: Staff only, for now. Priya will publish.
+[00:09:30] Dana Whitfield: Now the big idea, and this is the real business. I want to run this in other cities. Green Valley first, then maybe five more. Each city gets its own site with its own name and branding, but I manage them all from one place. And maybe I sell the platform to other founders, so white label.
+[00:10:15] Sam Rivera: That is a very different scale. For this project I would build one site for Green Valley, designed so that a second city is easy to add, and treat the multi-city and reselling parts as future.
+[00:10:45] Priya Nair: I agree. Let's get one city working first. Dana, we said that.
+[00:10:55] Dana Whitfield: Okay, okay, one city, but don't paint us into a corner.
+[00:11:30] Dana Whitfield: Spanish! A third of our customers speak Spanish. The whole site should switch to Spanish at the click of a button, and practitioners can enter bios in both languages.
+[00:12:05] Sam Rivera: A full bilingual site is a lot more than a button, because content has to exist in both languages. I will check what the platform can do before I commit.
+[00:12:30] Priya Nair: For launch, English only. Spanish is a question for you, Sam.
+[00:12:50] Dana Whitfield: And an AI chatbot on the site that recommends a practitioner! You describe your back pain and it suggests a physiotherapist.
+[00:13:15] Sam Rivera: That could be built on top of the directory data, but it is an extra project with real risks, because it is health advice. I would not include it in this scope.
+[00:13:35] Priya Nair: Agreed, not now. Wellness advice from a bot makes our lawyer nervous.
+[00:14:10] Dana Whitfield: Okay. Money. My cousin built a site for 4,000 dollars. I assume you are cheaper.
+[00:14:30] Sam Rivera: I would rather scope it first and then talk numbers.
+[00:14:45] Priya Nair: Our budget is 12 thousand, and I'd rather not exceed it. Dana's cousin number is not a real budget.
+[00:15:10] Dana Whitfield: Priya, that's rude. But yes, 12 thousand.
+[00:15:30] Priya Nair: Timeline: we want to launch in eight weeks, before the January wellness fair.
+[00:15:50] Dana Whitfield: Also we need a privacy policy and cookie banner because of the EU visitors we get.
+[00:16:10] Sam Rivera: A cookie consent banner and a privacy page template are easy. The legal text itself should come from your lawyer.
+[00:16:30] Priya Nair: Yes, our lawyer will write it. You just place it.
+[00:16:50] Dana Whitfield: Anything else, Priya? Oh, import. We have 180 practitioners in a Google Sheet and they are expecting to be live on day one.
+[00:17:15] Sam Rivera: I can import the 180 from the sheet. Do they need to log in and claim their listing?
+[00:17:30] Priya Nair: Yes, each practitioner gets an invitation email with a link to claim and edit their listing.
+[00:17:55] Sam Rivera: Good. I will write this up with what is in, what is out, and what needs a technical check first, and send it with an estimate.
