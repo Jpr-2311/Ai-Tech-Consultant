@@ -1,91 +1,89 @@
 # AI_LOG.md
 
 **AI tool:** Claude (Claude app with coding and file tools)  
-**Usage:** One AI assistant, one continuous chat for the entire project.  
-**Conversation history:** Available for review. Prompts are copied from the actual conversation.
+**Usage:** One AI assistant, one continuous chat for the project.  
+**Conversation history:** Available for review.
 
 ## Five Most Useful Prompts
 
-### 1. Understanding the project
+### 1. Understanding the Project before implementation
 
 **Prompt:**
 
-> first read this assignment properly and explain what exactly we need to build. i want to understand all 3 tasks and how they are connected before starting
+first read this assignment properly and explain what exactly we need to build. i want to understand all 3 tasks, their requirements and how they connect before we start coding
 
-**Outcome:** Claude explained the three components: Knowledge Brain, Inbox Agent and Meeting-to-Scope. It clarified their responsibilities, technologies and how they communicate through the Knowledge Brain API.
+**Result:** Claude read through the assignment and described the Knowledge Brain, Inbox Agent and Meeting-to-Scope, along with their functionality and dependencies.
 
-**Why it mattered:** It helped me understand the complete business problem instead of immediately jumping into coding.
+**Importance of the result:** It helped me understand the full system architecture prior to the implementation to avoid building three independent apps.
 
-### 2. Planning the implementation
-
-**Prompt:**
-
-> how should we start this project? give me the proper folder structure and tell me what to implement first. dont skip any important requirement
-
-**Outcome:** Claude helped organize the project into separate tasks, establish the development structure and plan the implementation sequence.
-
-**Why it mattered:** It gave me a clear starting point and helped avoid building disconnected features.
-
-### 3. Handling model quota limitations
+### 2. Structured prompts & Outputs design
 
 **Prompt:**
 
-> can we use another gemini model
+our ai responses should not be just a random text. can we develop proper prompt structure for each agent with json output schemas, so that the following agent can use the output without problems? also handle invalid outputs somehow
 
-**Outcome:** Claude provided a PowerShell script to identify available models without exposing my API key and helped configure an alternative model.
+**Result:** Claude designed reusable prompt templates with well-defined inputs, structured json outputs and requirements for output validation in the agent workflow.
 
-**Why it mattered:** Quota errors were interrupting my evaluation runs. This helped me continue testing different model configurations.
+**Importance of the result:** Structured outputs facilitate agent communication and minimize errors caused by unstructured LLM outputs.
 
-### 4. Exploring another AI provider
-
-**Prompt:**
-
-> can i use nvdia api keys?
-
-**Outcome:** Claude investigated NVIDIA API access, provided model discovery scripts and added an NVIDIA provider option to the model routers.
-
-**Why it mattered:** It allowed me to experiment with another provider and evaluate its practical reliability. The failed experiment was retained in the evaluation records.
-
-### 5. Final project verification
+### 3. Implementing prompt versioning
 
 **Prompt:**
 
-> i want to know is the project done and completed??
+i want to improve the prompts later without breaking the existing working version. can we maintain prompt versions and compare old and new prompts before replacing anything?
 
-**Outcome:** Claude reviewed the implementation and identified outstanding work, including Claude model measurements, documentation, demo video and Git commits.
+**Outcome:** Claude assisted in setting up a prompt version management approach that allows comparing different versions of prompts and keeping previous versions.
 
-**Why it mattered:** It helped me identify incomplete deliverables and prioritize the final submission work.
+**Why it matters:** It allows prompt improvement tracking and rolling back changes, rather than overwriting working prompts.
 
-## One AI Answer I Rejected
-
-**Context:** NVIDIA model selection for Task 3.
+### 4. Improving the system based on human feedback
 
 **Prompt:**
 
-> which nvdia model??
+when a human edits the ai email reply or corrects an agent output, how can we use that feedback to improve the next response? dont directly change the production prompt without checking it
 
-**AI's recommendation:**
+**Outcome:** Claude helped to create a feedback workflow that captures human corrections, finds recurring problems and creates prompt changes proposals for evaluation.
 
-Claude recommended `mistralai/mistral-large-4-1t-a52b` as the first choice, expecting it to return structured JSON without spending hidden reasoning tokens.
+**Why it matters:** It takes care of the self-improvement requirement. The system should learn from human corrections, but not introduce untested changes into production.
 
-**Why I rejected it:**
+### 5. Evaluating whether the prompts really work
 
-I discovered that the model was approaching deprecation. During Task 3 testing, the first attempt timed out after 90 seconds per call. After increasing the timeout, the model still returned responses without valid JSON, causing the first meeting-processing workflow to fail.
+**Prompt:**
 
-The recommendation was unsuitable for my actual requirements.
+what if we have improved a prompt, how do we prove that it really works better? compare both prompts using the same test cases and measure accuracy, json validity, latency and costs. if the new one doesn’t perform better, we should be able to rollback
 
-**My decision:**
+**Outcome:** Claude helped define an approach to evaluate the prompt performance by using the same test cases and comparing versions.
 
-I discontinued that model and used two Gemini models for the evaluation comparison.
+**Why it matters:** It means that we base our prompt improvements on objective criteria, not subjective opinions. Having the previous version also allows us to rollback.
+
+## Rejected One AI Answer
+
+**Context:** Selection of NVIDIA model for Task 3.
+
+**Prompt:**
+
+which nvdia model??
+
+**AI's suggestion:**
+
+Claude suggested mistralai/mistral-large-4-1t-a52b as the first choice, thinking that it will output the response as structured JSON without consuming hidden reasoning tokens.
+
+**Reasoning:**
+
+The discovery was made that the model was about to be deprecated. At the time of evaluating Task 3, the first attempt to use the API failed because of the time-out at 90 seconds per API call. Despite increasing the time out, the output still failed to return the response as valid JSON.
+
+**Decision:**
+
+The discontinuation of the model took place, while using two Gemini models for comparison in evaluation.
 
 **Evidence:**
 
-The failed experiment and its consequences are documented in `EVAL_LOG.md` and `EVALS.md`.
+See EVAL_LOG.md and EVALS.md for evidence regarding the failed experiment and its implications.
 
-**What I learned:**
+**Lesson learned:**
 
-An AI model recommendation should not be accepted based only on expected capabilities. Model availability, structured-output reliability, latency and actual evaluation results matter more than theoretical recommendations.
+It is not always a safe practice to make engineering decisions based on AI suggestions.
 
----
+## Reflection
 
-**Reflection:** Claude helped me throughout the development process, from understanding the assignment to implementation and debugging. However, I learned that AI-generated suggestions are not always correct. Testing, evaluating and making the final engineering decisions remained my responsibility.
+Claude was helpful during the whole process, however, developing an AI system is not only about prompt generating the output.
